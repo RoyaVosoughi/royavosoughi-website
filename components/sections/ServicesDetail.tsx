@@ -47,7 +47,7 @@ export async function ServicesDetail() {
         as="h1"
       />
 
-      <div className="mt-16">
+      <div id="work" className="mt-16 scroll-mt-28">
         <p className="label-eyebrow text-cobalt">{t("showcase.eyebrow")}</p>
         <h2 className="mt-3 text-3xl text-ink md:text-4xl">{t("showcase.title")}</h2>
         <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink/70">{t("showcase.intro")}</p>
