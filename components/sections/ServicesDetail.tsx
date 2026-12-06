@@ -14,7 +14,8 @@ const details = ["for", "problem", "deliverable", "duration", "price"] as const;
 
 /** The "real work" ring, in service order. `file` names the image in public/services (card version in cards/). */
 const showcase = [
-  { key: "proposal", file: "proposal-sample", service: "consulting" },
+  // The proposal has an English translation; every other screenshot is shared.
+  { key: "proposal", file: "proposal-sample", service: "consulting", localized: true },
   { key: "emailReport", file: "email-automation", service: "automation", full: "svg" },
   { key: "chatbot", file: "chatbot-demo-poster", service: "agent" },
   { key: "voice", file: "voice-demo-poster", service: "agent" },
@@ -62,10 +63,12 @@ export async function ServicesDetail() {
               close: t("showcase.close"),
               captions: t("showcase.captions"),
             }}
-            items={showcase.map((s) => ({
+            items={showcase.map((s) => {
+              const file = `${s.file}${"localized" in s && locale === "en" ? "-en" : ""}`;
+              return {
               key: s.key,
-              card: `/services/cards/${s.file}.jpg`,
-              full: `/services/${s.file}.${"full" in s ? s.full : "jpg"}`,
+              card: `/services/cards/${file}.jpg`,
+              full: `/services/${file}.${"full" in s ? s.full : "jpg"}`,
               alt: t(`showcase.items.${s.key}.alt`),
               title: t(`showcase.items.${s.key}.title`),
               body: t(`showcase.items.${s.key}.body`),
@@ -81,7 +84,8 @@ export async function ServicesDetail() {
                         captions: `/services/voice-demo.${locale === "fa" ? "fa" : "en"}.vtt`,
                       }
                     : undefined,
-            }))}
+              };
+            })}
           />
         </div>
       </div>

@@ -13,7 +13,7 @@ import { ServicesAccordion } from "./ServicesAccordion";
  * the request form live on /services (ServicesDetail).
  */
 const shots = {
-  consulting: { file: "proposal-sample", alt: "proposal" },
+  consulting: { file: "proposal-sample", alt: "proposal", localized: true },
   automation: { file: "email-automation", alt: "emailReport" },
   agent: { file: "chatbot-demo-poster", alt: "chatbot" },
   multiAgent: { file: "multi-agent-studio", alt: "studio" },
@@ -29,7 +29,7 @@ export async function Services() {
     <Section id="services" tone="light">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <Reveal>
-          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} intro={t("homeIntro")} />
         </Reveal>
         <Reveal delayMs={80} className="shrink-0">
           <ButtonLink href={`/${locale}/services`} variant="secondary">
@@ -46,7 +46,7 @@ export async function Services() {
             name: t(`items.${key}.name`),
             body: t(`items.${key}.deliverable`),
             duration: t(`items.${key}.duration`),
-            image: `/services/cards/${shots[key].file}.jpg`,
+            image: `/services/cards/${shots[key].file}${"localized" in shots[key] && locale === "en" ? "-en" : ""}.jpg`,
             alt: t(`showcase.items.${shots[key].alt}.alt`),
           }))}
         />
