@@ -254,11 +254,10 @@
   "projects": {
     "eyebrow": "Projects",
     "title": "A portfolio you can run.",
-    "intro": "My rule: build everything in public. Every project here is deployed, open source and documented — something you can open and try, not a claim you have to trust.",
+    "intro": "Real work instead of promises: every project comes with its source code and documentation, so you can test the quality yourself before you decide.",
     "learnedLabel": "What I learned:",
     "liveDemo": "Live demo",
     "sourceCode": "Source code",
-    "emptyState": "The first projects are being built right now, in public. Each one lands here only once it is deployed, open source and documented — never before.",
     "followGithub": "Follow along on GitHub",
     "ctaTitle": "See something like your problem?",
     "ctaButton": "Let's talk about it"

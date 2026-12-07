@@ -9,8 +9,9 @@ import { buttonStyles } from "@/components/ui/Button";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 import { AccountLink } from "@/components/auth/AccountLink";
+import { visibleProjects } from "@/content/projects";
 
-const navItems = [
+const allNavItems = [
   { key: "homeNav", href: "/" },
   { key: "services", href: "/services" },
   { key: "projects", href: "/#projects" },
@@ -18,6 +19,10 @@ const navItems = [
   { key: "about", href: "/about" },
   { key: "chat", href: "/chat" },
 ] as const;
+
+const navItems = allNavItems.filter(
+  (item) => item.key !== "projects" || visibleProjects().length > 0,
+);
 
 export function Header() {
   const t = useTranslations("nav");

@@ -64,10 +64,10 @@ royavosoughi.com
 
 ## Elevator Pitch — معرفی ۳۰ ثانیه‌ای
 
-> من Roya Vosoughi هستم، مهندس هوش مصنوعی و توسعه‌دهنده‌ی نرم‌افزار. اپلیکیشن‌هایی می‌سازم که با مدل‌های زبانی (LLM) کار می‌کنند — ابزارهایی مثل RAG و ایجنت‌های هوشمند. یک قانون برای خودم دارم: همه‌چیز را در معرض دید عموم می‌سازم. هر پروژه‌ی من دیپلوی‌شده، متن‌باز و مستند است — پورتفولیویی که می‌توانی اجرایش کنی، نه فقط ادعایی که باید باورش کنی.
+> من Roya Vosoughi هستم، مهندس هوش مصنوعی و توسعه‌دهنده‌ی نرم‌افزار. اپلیکیشن‌هایی می‌سازم که با مدل‌های زبانی (LLM) کار می‌کنند — ابزارهایی مثل RAG و ایجنت‌های هوشمند. به‌جای وعده، کار واقعی نشان می‌دهم: هر پروژه‌ی من با کد منبع و مستندات منتشر می‌شود تا پیش از تصمیم‌گیری، کیفیت آن را خودت بیازمایی.
 
 **English version:**
-> I'm Roya Vosoughi, an AI engineer and software developer. I help you reclaim your time. I build applications powered by LLMs — RAG tools, AI assistants, and agents. My rule: build everything in public. Every project is deployed, open source, and documented — a portfolio you can run, not claims you have to trust.
+> I'm Roya Vosoughi, an AI engineer and software developer. I help you reclaim your time. I build applications powered by LLMs — RAG tools, AI assistants, and agents. Real work instead of promises: every project of mine comes with its source code and documentation, so you can test the quality yourself before you decide.
 
 ## Key Messages — پیام‌های کلیدی
 

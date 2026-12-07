@@ -102,11 +102,10 @@ other**, or the missing locale throws at build time.
 
 Open `content/projects.ts`, fill in every field, and set `draft: false`.
 
-Draft entries render only in `npm run dev` — never in production. That is on
-purpose: per the brand guide, a project appears publicly only once it is
-deployed, open source and documented. Right now both entries are drafts with
-empty links, so the live site shows an honest "first projects are being built"
-message instead.
+Draft entries render only in `npm run dev`, never in production. Per the brand
+guide, a project appears publicly only once its source code and documentation
+are ready; a demo link is optional. With no published project, the section and
+its menu links are hidden.
 
 ### Admin panel
 
@@ -204,7 +203,7 @@ win this month?".
 Persian versions the same slug and each article links to the other. Drafts are
 never public; publishing refreshes the cached pages and the sitemap
 immediately. Until something is published, the blog shows an honest
-"first articles are being written" state, like Projects.
+"first articles are being written" state.
 
 Setup: run the **V6 — Blog** block of [supabase/schema.sql](supabase/schema.sql).
 It also inserts two starter posts (EN + FA) as **drafts** for you to edit and

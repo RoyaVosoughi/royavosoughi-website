@@ -1,9 +1,9 @@
 /**
  * Portfolio entries.
  *
- * Per the brand guide: every project must be deployed, open source and
- * documented — "a portfolio you can run, not claims you have to trust".
- * So each entry needs a real demo URL and a real repo before it can ship.
+ * Per the brand guide: every project is published with its source code and
+ * documentation, so each entry needs a real repo before it can ship. A demo
+ * URL is optional. With nothing published, the section and its links hide.
  *
  * `draft: true` entries are visible in `npm run dev` only. They never render
  * in production, so nothing unfinished or invented reaches a visitor.
@@ -35,51 +35,49 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "rag-knowledge-assistant",
-    draft: true,
+    slug: "royavosoughi-website",
+    draft: false,
     year: "2026",
-    tags: ["Python", "RAG", "LangChain", "pgvector"],
+    tags: ["Next.js", "TypeScript", "Supabase", "ElevenLabs"],
     links: {
-      demo: "",
-      github: "",
+      github: "https://github.com/RoyaVosoughi/royavosoughi-website",
     },
     en: {
-      title: "Internal knowledge assistant",
+      title: "This website and its AI assistant",
       problem:
-        "Teams lose hours hunting through scattered documents. This answers questions from a company's own files, and cites the source of every answer.",
+        "Visitors have questions at any hour. This bilingual site answers them with a chat and voice assistant. You are on it now, so try it.",
       learned:
-        "Retrieval quality decides everything — a better embedding strategy beat a bigger model every time.",
+        "A Persian site is more than a translation: right-to-left layout and typography need their own design work.",
     },
     fa: {
-      title: "دستیار دانش داخلی",
+      title: "همین وب‌سایت و دستیار هوشمندش",
       problem:
-        "تیم‌ها ساعت‌ها وقت می‌گذارند تا لای اسناد پراکنده دنبال یک جواب بگردند. این ابزار از روی فایل‌های خود شرکت جواب می‌دهد و منبع هر جواب را هم نشان می‌دهد.",
+        "بازدیدکننده‌ها هر ساعتی ممکن است سؤال داشته باشند. این سایت دوزبانه با دستیار متنی و صوتی جوابشان را می‌دهد. همین حالا داخلش هستید، امتحانش کنید.",
       learned:
-        "کیفیت بازیابی اطلاعات همه‌چیز را تعیین می‌کند — یک استراتژی بهتر برای embedding، هر بار از یک مدل بزرگ‌تر جلو زد.",
+        "سایت فارسی فقط ترجمه نیست: چیدمان راست‌به‌چپ و تایپوگرافی، طراحی جداگانه می‌خواهند.",
     },
   },
   {
-    slug: "support-triage-agent",
-    draft: true,
+    slug: "content-production-studio",
+    draft: false,
     year: "2026",
-    tags: ["Python", "LLM", "FastAPI", "Postgres"],
+    tags: ["TypeScript", "Next.js", "Whisper", "FFmpeg"],
     links: {
-      demo: "",
-      github: "",
+      github: "https://github.com/RoyaVosoughi/content-production-studio",
     },
     en: {
-      title: "Support triage agent",
+      title: "Content production studio",
       problem:
-        "Incoming support messages get read, sorted and routed by hand. This reads them first, tags them, and escalates only what actually needs a person.",
+        "Keeping every social network active takes hours each week. This studio turns one idea into posts, carousels and edited videos in your voice, and publishes nothing without your approval.",
       learned:
-        "The hard part was not the model — it was deciding what the agent is not allowed to answer on its own.",
+        "AI can draft quickly, but the final say should stay with a person: each approval is tied to the exact version you saw.",
     },
     fa: {
-      title: "ایجنت دسته‌بندی پشتیبانی",
+      title: "استودیوی تولید محتوا",
       problem:
-        "پیام‌های پشتیبانی دستی خوانده، دسته‌بندی و ارجاع داده می‌شوند. این ایجنت اول آن‌ها را می‌خواند، برچسب می‌زند و فقط چیزی را بالا می‌فرستد که واقعا به آدم نیاز دارد.",
+        "فعال نگه داشتن همه‌ی شبکه‌های اجتماعی هر هفته ساعت‌ها وقت می‌برد. این استودیو از یک ایده، پست، کاروسل و ویدیوی تدوین‌شده با لحن خودتان می‌سازد و بدون تأیید شما چیزی منتشر نمی‌کند.",
       learned:
-        "بخش سخت کار مدل نبود — تصمیم‌گیری درباره‌ی این بود که ایجنت اجازه ندارد به چه چیزهایی خودش جواب بدهد.",
+        "هوش مصنوعی سریع پیش‌نویس می‌نویسد، اما حرف آخر باید با آدم بماند: هر تأیید به همان نسخه‌ای که دیده‌اید گره خورده است.",
     },
   },
 ];

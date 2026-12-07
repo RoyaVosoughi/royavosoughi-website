@@ -7,6 +7,7 @@ import { Wordmark } from "@/components/ui/Logo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SocialIcon, type SocialIconName } from "@/components/ui/SocialIcon";
 import { gmailComposeUrl, site } from "@/lib/site";
+import { visibleProjects } from "@/content/projects";
 
 /**
  * Closing contact footer on every page: centred eyebrow between hairlines,
@@ -100,8 +101,9 @@ export async function Footer() {
 
           <nav aria-label={t("siteLinks")} dir={textDir}>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {(["services", "process", "projects", "blog", "about", "contact"] as const).map(
-                (key) => (
+              {(["services", "process", "projects", "blog", "about", "contact"] as const)
+                .filter((key) => key !== "projects" || visibleProjects().length > 0)
+                .map((key) => (
                   <li key={key}>
                     <Link
                       href={key === "about" || key === "blog" ? `/${key}` : `/#${key}`}
@@ -110,8 +112,7 @@ export async function Footer() {
                       {nav(key)}
                     </Link>
                   </li>
-                ),
-              )}
+                ))}
             </ul>
           </nav>
         </div>
