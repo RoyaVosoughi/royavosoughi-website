@@ -160,7 +160,7 @@
       "sending": "Sending…",
       "close": "Close",
       "successTitle": "Request received",
-      "successBody": "Your request has been submitted. I will contact you within 24 business hours.",
+      "successBody": "Your request has been submitted. I will contact you within two business days.",
       "errorBody": "That didn't go through. Please try again, or email me directly at"
     },
     "showcase": {
@@ -239,7 +239,7 @@
       },
       "reply": {
         "name": "Hear back personally",
-        "body": "I read every message myself and reply within one business day — even if the honest answer is that I'm not the right fit."
+        "body": "I read every message myself and reply within two business days — even if the honest answer is that I'm not the right fit."
       },
       "call": {
         "name": "45-minute consultation — €29",
@@ -343,13 +343,13 @@
   },
   "contact": {
     "metaTitle": "Request a consultation",
-    "metaDescription": "Tell Roya Vosoughi what you're trying to solve. A personal reply within one business day with an honest view of whether AI is the right fit.",
+    "metaDescription": "Tell Roya Vosoughi what you're trying to solve. A personal reply within two business days with an honest view of whether AI is the right fit.",
     "eyebrow": "Contact",
     "title": "Tell me what you're trying to solve.",
-    "intro": "Share a few lines about your business and the problem. I'll reply personally within one business day with an honest view of whether AI is the right fit.",
+    "intro": "Share a few lines about your business and the problem. I'll reply personally within two business days with an honest view of whether AI is the right fit.",
     "emailLabel": "Email",
     "responseLabel": "Response time",
-    "responseValue": "Within one business day. Always a real reply, even if the answer is no.",
+    "responseValue": "Within two business days. Always a real reply, even if the answer is no.",
     "nameLabel": "Your name",
     "namePlaceholder": "Maria Rossi",
     "nameError": "Enter your name — at least 2 characters.",
@@ -377,7 +377,7 @@
     "submit": "Send message",
     "sending": "Sending…",
     "successTitle": "Message sent.",
-    "successBody": "Thank you — I'll get back to you within one business day.",
+    "successBody": "Thank you — I'll get back to you within two business days.",
     "errorBody": "That didn't go through. Please email me directly at",
     "formErrorSummary": "Please fix the highlighted field before sending.",
     "fallbackIntro": "The contact form isn't switched on yet. Email me directly — I read every message.",
@@ -531,7 +531,7 @@
     "send": "Request the full plan",
     "sending": "Sending…",
     "sentTitle": "Request received",
-    "sentBody": "Thank you. I'll reply personally within one business day.",
+    "sentBody": "Thank you. I'll reply personally within two business days.",
     "errorBody": "That didn't go through. Please try again, or email me directly at",
     "bookLine": "Prefer to talk it through? Book the 45-minute consultation.",
     "bookCta": "Book a consultation",
@@ -682,12 +682,12 @@
     "submit": "Send message",
     "sending": "Sending…",
     "legal": "I only use your details to reply to you. No newsletter, never shared.",
-    "success": "Message sent. I'll get back to you within one business day.",
+    "success": "Message sent. I'll get back to you within two business days.",
     "error": "That didn't go through. Please use \"Ask directly\" to message me on Telegram instead.",
     "talkTitle": "Let's talk.",
-    "talkBody": "Tell me about your needs: an AI assistant, a repetitive task, or a project idea. I reply within one business day.",
+    "talkBody": "Tell me about your needs: an AI assistant, a repetitive task, or a project idea. I reply within two business days.",
     "quickTitle": "Quick response",
-    "quickBody": "Most messages receive a reply in under 24h.",
+    "quickBody": "Every message gets a reply within two business days.",
     "stepsTitle": "Clear next steps",
     "stepsBody": "I'll follow up with a concise plan and timeline."
   }
