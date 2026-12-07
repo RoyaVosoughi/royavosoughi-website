@@ -462,6 +462,75 @@
     "ctaBody": "Bring it to a 45-minute consultation (€29) — we'll find out together whether AI is the right answer.",
     "ctaButton": "Request a consultation"
   },
+  "jobDemo": {
+    "title": "See an assistant do the work",
+    "intro": "Pick a job. The assistant prepares it, you approve it.",
+    "inLabel": "What comes in",
+    "outLabel": "What you get back",
+    "working": "Preparing the draft…",
+    "approve": "Approve",
+    "approved": "Approved",
+    "waiting": "Nothing is sent until you approve it.",
+    "note": "Illustrative example with made-up details.",
+    "jobs": {
+      "reply": {
+        "tab": "Answer a customer",
+        "from": "New message from a customer",
+        "incoming": [
+          "“Hi, do you deliver on Saturdays, and what does it cost?”"
+        ],
+        "resultTitle": "Reply, ready to send",
+        "result": [
+          "Hello, and thanks for asking.",
+          "Yes, we deliver on Saturdays between 9:00 and 13:00.",
+          "It costs €8, and it's free for orders over €60."
+        ],
+        "source": "Source: your delivery policy",
+        "after": "The reply goes to the customer.",
+        "channel": "Received by email"
+      },
+      "quote": {
+        "tab": "Draft a quote",
+        "from": "Notes from a phone call",
+        "incoming": [
+          "Office repaint, 3 rooms",
+          "About 120 m² of wall",
+          "Wants it done before the 20th"
+        ],
+        "resultTitle": "Quote, ready to review",
+        "result": [
+          "Preparation and two coats, 120 m²: €1,440",
+          "Paint and materials: €260",
+          "Total: €1,700",
+          "Work takes 3 days, finished before the 20th."
+        ],
+        "source": "Source: your price list and calendar",
+        "after": "The quote goes to the client.",
+        "channel": "Typed after a phone call"
+      },
+      "report": {
+        "tab": "Write the weekly report",
+        "from": "This week, spread across your tools",
+        "incoming": [
+          "Sales sheet: 14 new orders",
+          "Inbox: 3 enquiries still unanswered",
+          "Calendar: 6 client meetings",
+          "Accounting: 2 invoices overdue"
+        ],
+        "resultTitle": "Your week on one page",
+        "result": [
+          "14 orders and 6 client meetings.",
+          "Needs you: 3 enquiries are waiting for a reply.",
+          "Needs you: 2 invoices are overdue."
+        ],
+        "source": "Source: sales sheet, inbox, calendar, accounting",
+        "after": "The report goes to your team.",
+        "channel": "Collected from 4 tools"
+      }
+    },
+    "inText": "A message, call notes or numbers, exactly as they reach you.",
+    "outText": "A finished draft that waits for your approval."
+  },
   "checklist": {
     "metaTitle": "Time Leak Checklist",
     "metaDescription": "A free 2-minute check: find out where your week is losing time and which tasks an AI agent or automation could take over.",
@@ -504,11 +573,6 @@
     "errorBody": "That didn't go through. Please try again, or email me directly at",
     "bookLine": "Prefer to talk it through? Book the 45-minute consultation.",
     "bookCta": "Book a consultation",
-    "teaserEyebrow": "Free · 2 minutes",
-    "teaserTitle": "Where is your team losing time?",
-    "teaserBody": "Eight quick questions show where repetitive work is eating your week, and which of it an AI agent or automation could take over. Your result appears instantly.",
-    "teaserCta": "Take the checklist",
-    "teaserNote": "No email needed to see your result.",
     "questions": {
       "q1": {
         "q": "Do you or your team answer the same customer questions again and again?",

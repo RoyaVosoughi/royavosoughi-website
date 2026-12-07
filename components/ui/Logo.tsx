@@ -1,5 +1,3 @@
-import { useId } from "react";
-
 /**
  * Roya Vosoughi lockup — "Reclaim your time".
  *
@@ -47,11 +45,17 @@ export function SignalR({
  * Amber V: an amber chevron (brand --color-amber #e3a72f) with a glowing "ignition point" at
  * its centre. It sits in front of the Signal R in the wordmark.
  * The viewBox is cropped to the chevron (the original drawing was 100×100),
- * and gradient/filter ids come from useId so the header and footer copies
- * never share ids.
+ * and gradient/filter ids take a fixed suffix per placement so the header and
+ * footer copies never share ids. (useId gave server and browser different
+ * ids here, which raised a hydration error.)
  */
-export function GradientV({ className = "" }: { className?: string }) {
-  const id = useId().replace(/:/g, "");
+export function GradientV({
+  className = "",
+  id,
+}: {
+  className?: string;
+  id: string;
+}) {
   const main = `gv-main-${id}`;
   const ignition = `gv-ignition-${id}`;
   const glow = `gv-glow-${id}`;
@@ -107,7 +111,7 @@ export function Wordmark({
     >
       {/* Amber V, then the name in heavy slanted caps (Exo 2 ExtraBold Italic):
           "ROYA" in Ink (currentColor), "VOSOUGHI" in Cobalt. 0.7em ≈ Exo 2's cap height. */}
-      <GradientV className="me-[0.2em] h-[0.7em] w-auto" />
+      <GradientV id={onDark ? "dark" : "light"} className="me-[0.2em] h-[0.7em] w-auto" />
       <span>Roya</span>
       <span className={`ms-[0.3em] ${onDark ? "text-cobalt-light" : "text-cobalt"}`}>Vosoughi</span>
     </span>

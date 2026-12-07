@@ -1,7 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import { AboutTeaser } from "@/components/sections/AboutTeaser";
-import { ChecklistTeaser } from "@/components/sections/ChecklistTeaser";
+import { JobDemo } from "@/components/sections/JobDemo";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { Hero } from "@/components/sections/Hero";
 import { Process } from "@/components/sections/Process";
@@ -19,10 +19,10 @@ export default async function HomePage({
   return (
     <>
       <Hero />
-      <ChecklistTeaser />
       <Services />
-      <Process />
+      <JobDemo />
       <Projects />
+      <Process />
       <AboutTeaser />
       <CtaBand />
     </>
