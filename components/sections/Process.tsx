@@ -15,6 +15,8 @@ import { Reveal } from "@/components/ui/Reveal";
  * On touch and narrow screens they sit flat in a grid instead.
  */
 const steps = ["request", "reply", "call", "roadmap"] as const;
+/** Delivery promises the steps don't cover, shown as one line under the cards. */
+const promises = ["onTime", "real", "custom", "support"] as const;
 
 /** Fan angle (deg) and lift (rem) per card — a gentle arc, centre cards higher. */
 const fan = [
@@ -73,6 +75,7 @@ const icons: Record<(typeof steps)[number], ReactNode> = {
 
 export async function Process() {
   const t = await getTranslations("process");
+  const tProof = await getTranslations("proof");
 
   return (
     <Section id="process" tone="forest">
@@ -107,6 +110,18 @@ export async function Process() {
           ))}
         </ol>
       </Reveal>
+
+      <ul
+        aria-label={tProof("title")}
+        className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-3 border-t border-canvas/15 pt-8 text-[0.9375rem] text-fog"
+      >
+        {promises.map((key) => (
+          <li key={key} className="flex items-center gap-3">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-cobalt-light" />
+            {tProof(key)}
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

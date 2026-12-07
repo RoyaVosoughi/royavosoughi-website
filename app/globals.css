@@ -570,70 +570,6 @@
   animation: drift 40s linear infinite;
 }
 
-/* ---------------------------------------------------------------------------
-   Blob card (adapted from Uiverse.io by dylanharriscameron) — a soft cobalt
-   blob orbits behind a frosted paper panel, so only a glowing rim and a faint
-   tint show through. Used by the four promise cards in Proof.
-   ------------------------------------------------------------------------- */
-.blob-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 1rem;
-  box-shadow:
-    14px 14px 40px color-mix(in srgb, var(--color-ink) 12%, transparent),
-    -14px -14px 40px color-mix(in srgb, var(--color-paper) 90%, transparent);
-}
-.blob-card__bg {
-  position: absolute;
-  inset: 5px;
-  z-index: 2;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  outline: 2px solid var(--color-paper);
-}
-.blob-card__blob {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 50%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: var(--color-cobalt);
-  filter: blur(14px);
-  animation: blob-bounce 6s infinite ease;
-}
-.blob-card__content {
-  position: relative;
-  z-index: 3;
-}
-@keyframes blob-bounce {
-  0% {
-    transform: translate(-100%, -100%) translate3d(0, 0, 0);
-  }
-  25% {
-    transform: translate(-100%, -100%) translate3d(100%, 0, 0);
-  }
-  50% {
-    transform: translate(-100%, -100%) translate3d(100%, 100%, 0);
-  }
-  75% {
-    transform: translate(-100%, -100%) translate3d(0, 100%, 0);
-  }
-  100% {
-    transform: translate(-100%, -100%) translate3d(0, 0, 0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .blob-card__blob {
-    animation: none;
-    transform: translate(-50%, -50%);
-  }
-}
-
 /* Fingerprint glyph: a light band sweeps down the ridges, like a scanner. */
 @keyframes fp-scan {
   from { -webkit-mask-position: 0 0; mask-position: 0 0; }
@@ -741,32 +677,6 @@
   .glass-card {
     transition: none !important;
   }
-}
-
-/* --------------------------------------------------------------------------
-   Night card (Story section) — adapted from the Uiverse "bgblue" card by
-   Spacious74: a 1px diagonal gradient rim around a deep navy → cobalt → navy
-   fill, with a tight drop shadow. Fixed colours (it is a dark surface in both
-   themes); the reference's #3a4b8a is swapped for brand cobalt-dark.
-   -------------------------------------------------------------------------- */
-.night-card {
-  height: 100%;
-  padding: 1px;
-  border-radius: 1.2rem;
-  background: linear-gradient(135deg, #fffffff5, #003a8c, #ffffff98);
-  box-shadow: 0 1rem 1.5rem -0.9rem #000000e1;
-}
-.night-card__inner {
-  height: 100%;
-  border-radius: calc(1.2rem - 1px);
-  background: linear-gradient(135deg, #0d1120 0%, #003a8c 43%, #0d1120 100%);
-  color: #bec4cf;
-}
-.night-card__inner h3 {
-  color: #f5ebe0;
-}
-.night-card__label {
-  color: #9dbbee;
 }
 
 /* --------------------------------------------------------------------------

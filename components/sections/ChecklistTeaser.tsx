@@ -5,15 +5,15 @@ import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * StoryBrand's transitional call to action: a free, no-commitment first step
- * for visitors who aren't ready for the paid consultation. Sits after the
- * problem/stakes and proof sections, where the need is already felt.
+ * for visitors who aren't ready for the paid consultation. Sits right
+ * after the hero.
  */
 export async function ChecklistTeaser() {
   const t = await getTranslations("checklist");
   const locale = await getLocale();
 
   return (
-    <section className="bg-canvas pb-16 md:pb-24">
+    <section className="bg-canvas py-16 md:py-24">
       <div className="container-page">
         <Reveal className="rounded-[2rem] bg-mist p-8 md:p-12 lg:flex lg:items-center lg:justify-between lg:gap-16">
           <div className="max-w-2xl">
