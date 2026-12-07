@@ -108,16 +108,9 @@ const WEBSITE_LABEL: Record<Locale, string> = {
   fa: "مشاهده‌ی وب‌سایت",
 };
 
-// Vercel's production domain, not site.url: royavosoughi.com isn't connected
-// yet, and a dead link in the chat is worse than the vercel.app address. Once
-// the custom domain is added in Vercel this variable switches to it on its own.
-const WEBSITE_BASE = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : site.url;
-
 /** The /website reply's button — opens the site in the visitor's language. */
 function websiteButton(locale: Locale): LinkButton {
-  return { text: WEBSITE_LABEL[locale], url: `${WEBSITE_BASE}/${locale}` };
+  return { text: WEBSITE_LABEL[locale], url: `${site.url}/${locale}` };
 }
 
 function toInlineButtons(replies: string[]): InlineButton[] {
