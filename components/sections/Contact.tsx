@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import { ButtonLink } from "@/components/ui/Button";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { gmailComposeUrl, site } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
@@ -73,8 +74,16 @@ export async function Contact() {
           </dl>
         </Reveal>
 
-        <Reveal delayMs={100} className="rounded-2xl border border-ink/10 bg-paper p-6 md:p-8">
-          <ContactForm configured={isSupabaseConfigured()} email={site.email} />
+        <Reveal delayMs={100} className="space-y-6">
+          <div className="rounded-2xl border border-cobalt/30 bg-paper p-6 md:p-8">
+            <h2 className="mb-5 text-2xl text-ink">{t("bookTitle")}</h2>
+            <ButtonLink href={site.bookingUrl} target="_blank" rel="noreferrer noopener">
+              {t("bookCta")}
+            </ButtonLink>
+          </div>
+          <div className="rounded-2xl border border-ink/10 bg-paper p-6 md:p-8">
+            <ContactForm configured={isSupabaseConfigured()} email={site.email} />
+          </div>
         </Reveal>
       </div>
     </Section>

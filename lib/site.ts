@@ -12,6 +12,8 @@ export const site = {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
     "https://royavosoughi.com",
   email: "Roya.vosoughii@gmail.com",
+  /** Cal.com page for the paid 45-minute consultation (payment via Stripe). */
+  bookingUrl: "https://cal.com/roya-vosoughi/consultation",
   social: {
     linkedin: "https://www.linkedin.com/in/roya-vosoughi-1925382b9/",
     github: "https://github.com/RoyaVosoughi",

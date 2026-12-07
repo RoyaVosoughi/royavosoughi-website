@@ -337,6 +337,8 @@
   },
   "contact": {
     "metaTitle": "Request a consultation",
+    "bookTitle": "Book your 45-minute consultation",
+    "bookCta": "Pick a time and pay €29",
     "metaDescription": "Tell Roya Vosoughi what you're trying to solve. A personal reply within two business days with an honest view of whether AI is the right fit.",
     "eyebrow": "Contact",
     "title": "Tell me what you're trying to solve.",
