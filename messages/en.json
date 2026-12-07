@@ -253,8 +253,8 @@
   "about": {
     "eyebrow": "About",
     "title": "I'm Roya.",
-    "p1": "I know how it feels to lose hours to work a machine could do. I'm an AI engineer and software developer. I build AI assistants and agents that take repetitive work off your team and help you answer customers faster.",
-    "p2": "My focus is tools that work in daily business, not only in a presentation: answers based on your own documents, clear limits on what the AI decides alone, documentation, and support after handoff. Every project starts with your problem, not the technology.",
+    "p1": "AI engineer and software developer. I build tools for real work.",
+    "p2": "I design, build and support AI assistants, agents and automations for businesses.",
     "quote": "Built to be used, not just shown.",
     "readMore": "More about me",
     "photoAlt": "Portrait of Roya Vosoughi"
@@ -263,11 +263,17 @@
     "metaTitle": "About",
     "metaDescription": "Roya Vosoughi — AI engineer and software developer building AI assistants and agents that take repetitive work off small businesses.",
     "eyebrow": "About",
-    "title": "I build AI tools that businesses rely on every day.",
-    "lead": "AI engineer and software developer. I design, build and support AI assistants and agents that take on repetitive work — and keep doing it after handoff.",
-    "p1": "My work is mostly assistants that answer questions from a company's own documents, automations that handle a repetitive task properly, and agents that know the limits of what they should decide alone.",
-    "p2": "I graduated from Politecnico di Torino in AI and Software Engineering.",
-    "p3": "I have also completed the AI Consulting course at Careerpreneur Academy.",
+    "title": "Your time should go to the work only you can do.",
+    "lead": "I'm Roya, an AI engineer and software developer. I build AI assistants, agents and automations that take care of the repetitive rest.",
+    "p1": "Every project starts with one question: which task is taking your time? Then I build the smallest tool that does that job well, fitted to the way you already work, with clear limits on what the AI may decide alone.",
+    "p2": "You don't have to take my word for it. My projects come with source code and documentation, so you can check the quality before you decide. And when your tool is handed over, I stay to support it.",
+    "p3": "I graduated from Politecnico di Torino in AI and Software Engineering.",
+    "certificates": {
+      "eyebrow": "Certificates",
+      "title": "Courses I've completed.",
+      "view": "View certificate",
+      "verify": "Verify online"
+    },
     "ctaTitle": "Have something you want built?",
     "ctaBody": "Tell me what the problem is. If I'm not the right person for it, I'll say so and point you somewhere better.",
     "ctaPrimary": "Get in touch"

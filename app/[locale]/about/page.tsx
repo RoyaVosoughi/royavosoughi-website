@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Section } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
+import { Certificates } from "@/components/sections/Certificates";
 import { site } from "@/lib/site";
 
 export async function generateMetadata({
@@ -46,6 +47,8 @@ export default async function AboutPage({
           <p>{t("p3")}</p>
         </div>
       </Section>
+
+      <Certificates locale={locale} />
 
       <Section tone="forest">
         <div className="text-center">
