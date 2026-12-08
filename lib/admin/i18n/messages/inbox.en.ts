@@ -117,6 +117,17 @@ const messages = {
       convertFailed: "Couldn't convert this lead.",
     },
   },
+  contactMessages: {
+    eyebrow: "Website",
+    title: "Form messages",
+    subtitle: "Everything sent from the contact page and the \"Have a question?\" form, newest first.",
+    notConfiguredTitle: "Supabase isn't configured",
+    notConfiguredBody: "Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to see messages here.",
+    sourceConsultation: "Consultation form",
+    sourceQuestion: "Quick question",
+    emptyTitle: "No messages yet",
+    emptyBody: "Messages from the website forms will appear here as soon as someone sends one.",
+  },
   serviceRequests: {
     eyebrow: "Services",
     title: "Service requests",

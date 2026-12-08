@@ -3,6 +3,7 @@ import "server-only";
 import { toJalaali } from "jalaali-js";
 
 import { getCurrentAdmin, hashPassword, type AdminRole } from "@/lib/admin/auth";
+import type { ContactSelect } from "@/lib/contact-options";
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 
 export type LeadStatus = "new" | "contacted" | "qualified" | "converted" | "lost";
@@ -43,6 +44,20 @@ export interface ServiceRequest {
   contact: string;
   email: string;
   message: string;
+}
+
+/** A contact_messages row: the consultation form or the short "Have a question?" form. */
+export interface ContactMessage {
+  id: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  company: string | null;
+  message: string;
+  locale: string;
+  source: string;
+  /** The consultation form's dropdown answers, keyed as in lib/contact-options.ts. */
+  answers: Partial<Record<ContactSelect, string>>;
 }
 
 export interface ConversationSummary {
@@ -309,6 +324,40 @@ export async function getServiceRequests(limit = 500): Promise<ServiceRequest[]>
     contact: row.contact,
     email: row.email,
     message: row.message,
+  }));
+}
+
+/** Newest first. Service-role only — RLS gives the anon key INSERT and nothing else. */
+export async function getContactMessages(limit = 500): Promise<ContactMessage[]> {
+  const supabase = requireClient();
+  const { data, error } = await supabase
+    .from("contact_messages")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+
+  if (error) throw error;
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    createdAt: row.created_at,
+    name: row.name,
+    email: row.email,
+    company: row.company,
+    message: row.message,
+    locale: row.locale,
+    source: row.source,
+    answers: {
+      role: row.role,
+      industry: row.industry,
+      companySize: row.company_size,
+      businessStage: row.business_stage,
+      needType: row.need_type,
+      currentApproach: row.current_approach,
+      timeline: row.timeline,
+      budget: row.budget,
+      preferredTime: row.preferred_time,
+    },
   }));
 }
 

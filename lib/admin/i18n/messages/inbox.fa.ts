@@ -119,6 +119,17 @@ const messages: DeepStringify<typeof source> = {
       convertFailed: "تبدیل این سرنخ ممکن نشد.",
     },
   },
+  contactMessages: {
+    eyebrow: "وب‌سایت",
+    title: "پیام‌های فرم",
+    subtitle: "همه‌ی پیام‌هایی که از صفحه‌ی تماس و فرم «سؤالی دارید؟» رسیده‌اند، جدیدترین‌ها در بالا.",
+    notConfiguredTitle: "Supabase پیکربندی نشده",
+    notConfiguredBody: "برای مشاهدهٔ پیام‌ها در این‌جا، NEXT_PUBLIC_SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY را تنظیم کنید.",
+    sourceConsultation: "فرم مشاوره",
+    sourceQuestion: "سؤال کوتاه",
+    emptyTitle: "هنوز پیامی نرسیده",
+    emptyBody: "به‌محض اینکه کسی از فرم‌های سایت پیام بفرستد، این‌جا نمایش داده می‌شود.",
+  },
   serviceRequests: {
     eyebrow: "خدمات",
     title: "درخواست‌های خدمات",

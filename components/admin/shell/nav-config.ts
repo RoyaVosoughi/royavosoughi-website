@@ -12,6 +12,7 @@ export type NavLabelKey =
   | "linkHandoffs"
   | "linkLeads"
   | "linkRegistrations"
+  | "linkMessages"
   | "linkServiceRequests"
   | "linkFeedback"
   | "linkContacts"
@@ -67,6 +68,7 @@ export const GROUPS: NavGroup[] = [
     links: [
       { href: "/admin/conversations", labelKey: "linkInbox" },
       { href: "/admin/handoffs", labelKey: "linkHandoffs" },
+      { href: "/admin/messages", labelKey: "linkMessages" },
       { href: "/admin/requests", labelKey: "linkServiceRequests" },
       { href: "/admin/registrations", labelKey: "linkRegistrations" },
       { href: "/admin/feedback", labelKey: "linkFeedback" },
