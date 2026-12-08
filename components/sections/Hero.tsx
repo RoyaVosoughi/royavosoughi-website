@@ -87,7 +87,7 @@ export async function Hero() {
         />
 
         <div className="relative w-full px-5 py-20 text-center sm:px-10">
-          <p className="rise-in label-eyebrow inline-flex items-center gap-2.5 rounded-full border border-canvas/15 bg-canvas/[0.06] px-4 py-2 text-canvas/75 backdrop-blur">
+          <p className="rise-in label-eyebrow inline-flex items-center gap-2.5 rounded-full border border-canvas/15 bg-canvas/[0.06] px-4 py-2 text-canvas/75">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cobalt-light" />
             {t("eyebrow")}
           </p>

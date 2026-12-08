@@ -536,38 +536,62 @@
   animation: spin-slow 1.6s linear infinite;
 }
 
+/* Never-ending animations must only move `transform` or `opacity`: the GPU
+   handles those. Animating box-shadow or background-position repaints on every
+   frame and keeps the processor busy for as long as the page is open. */
+
+/* Breathing glow: a soft base glow, with a stronger one fading over it. */
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-cobalt-light) 45%, transparent),
-      0 0 24px 2px color-mix(in srgb, var(--color-cobalt-light) 22%, transparent);
+    opacity: 0;
   }
   50% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-cobalt-light) 80%, transparent),
-      0 0 42px 6px color-mix(in srgb, var(--color-cobalt-light) 38%, transparent);
+    opacity: 1;
   }
 }
 .glow-pulse {
+  position: relative;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-cobalt-light) 45%, transparent),
+    0 0 24px 2px color-mix(in srgb, var(--color-cobalt-light) 22%, transparent);
+}
+.glow-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-cobalt-light) 65%, transparent),
+    0 0 42px 6px color-mix(in srgb, var(--color-cobalt-light) 28%, transparent);
+  opacity: 0;
   animation: glow-pulse 3.2s ease-in-out infinite;
 }
 
-/* Faint drifting star-field behind the hero copy. */
+/* Faint drifting star-field behind the hero copy. Two layers drift at different
+   speeds; each travels exactly two tiles, so the loop has no visible seam. */
 @keyframes drift {
-  from {
-    background-position: 0 0, 0 0;
-  }
   to {
-    background-position: 0 -220px, 0 -340px;
+    transform: translateY(calc(-1 * var(--travel)));
   }
 }
-.hero-stars {
-  background-image:
-    radial-gradient(color-mix(in srgb, var(--color-canvas) 22%, transparent) 1px, transparent 1.5px),
-    radial-gradient(color-mix(in srgb, var(--color-cobalt-light) 18%, transparent) 1px, transparent 1.5px);
-  background-size: 110px 110px, 170px 170px;
+.hero-stars::before,
+.hero-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--travel)) 0;
   animation: drift 40s linear infinite;
+}
+.hero-stars::before {
+  --travel: 220px;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-canvas) 22%, transparent) 1px, transparent 1.5px);
+  background-size: 110px 110px;
+}
+.hero-stars::after {
+  --travel: 340px;
+  background-image: radial-gradient(color-mix(in srgb, var(--color-cobalt-light) 18%, transparent) 1px, transparent 1.5px);
+  background-size: 170px 170px;
 }
 
 /* Fingerprint glyph: a light band sweeps down the ridges, like a scanner. */
@@ -576,11 +600,12 @@
   to { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 }
 .fp-scan {
-  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0.45) 38%, #000 50%, rgb(0 0 0 / 0.45) 62%, rgb(0 0 0 / 0.45) 100%);
-  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, rgb(0 0 0 / 0.45) 38%, #000 50%, rgb(0 0 0 / 0.45) 62%, rgb(0 0 0 / 0.45) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0% 33%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.45) 44%, #000 50%, rgb(0 0 0 / 0.45) 56%, rgb(0 0 0 / 0.45) 60%, #000 67% 100%);
+  mask-image: linear-gradient(180deg, #000 0% 33%, rgb(0 0 0 / 0.45) 40%, rgb(0 0 0 / 0.45) 44%, #000 50%, rgb(0 0 0 / 0.45) 56%, rgb(0 0 0 / 0.45) 60%, #000 67% 100%);
   -webkit-mask-size: 100% 300%;
   mask-size: 100% 300%;
-  animation: fp-scan 2.6s ease-in-out infinite alternate;
+  /* A mask can't run on the GPU, so the scan plays a few sweeps and rests. */
+  animation: fp-scan 2.6s ease-in-out 4 alternate;
 }
 
 /* --------------------------------------------------------------------------
