@@ -3,7 +3,6 @@
 import { useState, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
-import { Button } from "@/components/ui/Button";
 import { contactSelects, type ContactSelect } from "@/lib/contact-options";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -34,11 +33,11 @@ const validatedFields: FieldName[] = [
 
 function fieldClass(invalid: boolean) {
   return (
-    "w-full rounded-2xl border-2 bg-canvas px-4 py-3.5 text-ink " +
-    "transition-colors placeholder:text-ink/35 focus:outline-none " +
+    "w-full rounded-lg border bg-white/5 px-4 py-3 text-cream " +
+    "transition-colors placeholder:text-fog/60 focus:outline-none focus:ring-1 " +
     (invalid
-      ? "border-amber-deep focus:border-amber-deep"
-      : "border-ink/15 hover:border-ink/30 focus:border-cobalt")
+      ? "border-amber focus:border-amber focus:ring-amber"
+      : "border-white/10 hover:border-white/20 focus:border-cobalt-light focus:ring-cobalt-light")
   );
 }
 
@@ -128,18 +127,18 @@ export function ContactForm({
     const error = name === "preferredTime" ? undefined : errors[name];
     return (
       <div>
-        <label htmlFor={name} className="mb-2 block font-medium text-ink">
+        <label htmlFor={name} className="mb-2 block text-sm font-medium text-cream/85">
           {label}
           {optional ? (
             <>
               {" "}
-              <span className="font-normal text-ink/70">{t("optional")}</span>
+              <span className="font-normal text-fog">{t("optional")}</span>
             </>
           ) : null}
         </label>
         {control}
         {error ? (
-          <p id={`${name}-error`} role="alert" className="mt-1.5 text-sm font-medium text-amber-deep">
+          <p id={`${name}-error`} role="alert" className="mt-1.5 text-sm font-medium text-amber">
             {error}
           </p>
         ) : null}
@@ -184,7 +183,7 @@ export function ContactForm({
   function group(title: string, children: ReactNode) {
     return (
       <fieldset className="space-y-5">
-        <legend className="label-eyebrow mb-4 text-cobalt">{title}</legend>
+        <legend className="label-eyebrow mb-4 text-cobalt-light">{title}</legend>
         {children}
       </fieldset>
     );
@@ -216,11 +215,11 @@ export function ContactForm({
    */
   if (!configured) {
     return (
-      <div className="rounded-3xl border-2 border-dashed border-ink/20 bg-mist/50 p-8">
-        <p className="text-lg text-ink/80">{t("fallbackIntro")}</p>
+      <div className="rounded-2xl border border-dashed border-white/20 p-6">
+        <p className="text-lg text-cream/85">{t("fallbackIntro")}</p>
         <a
           href={`mailto:${email}`}
-          className="mt-5 inline-block text-xl font-semibold text-cobalt underline underline-offset-4 hover:text-ink"
+          className="mt-5 inline-block text-xl font-semibold text-cobalt-light underline underline-offset-4 hover:text-cream"
         >
           {email}
         </a>
@@ -230,14 +229,14 @@ export function ContactForm({
 
   if (status === "sent") {
     return (
-      <div className="rounded-3xl bg-mist p-8 text-center">
+      <div className="p-8 text-center">
         {statusAnnouncer}
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
           className="mx-auto h-12 w-12"
           fill="none"
-          stroke="var(--color-cobalt)"
+          stroke="var(--color-cobalt-light)"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -245,8 +244,8 @@ export function ContactForm({
           <circle cx="12" cy="12" r="10" />
           <path d="M7.5 12.5 L10.5 15.5 L16.5 9" />
         </svg>
-        <h3 className="mt-4 text-2xl text-ink">{t("successTitle")}</h3>
-        <p className="mt-2 text-ink/75">{t("successBody")}</p>
+        <h3 className="mt-4 text-2xl text-cream">{t("successTitle")}</h3>
+        <p className="mt-2 text-fog">{t("successBody")}</p>
       </div>
     );
   }
@@ -254,7 +253,7 @@ export function ContactForm({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-10">
       {statusAnnouncer}
-      <p className="text-sm text-ink/70">{t("requiredNote")}</p>
+      <p className="text-sm text-fog">{t("requiredNote")}</p>
 
       {group(
         t("groupYou"),
@@ -339,12 +338,20 @@ export function ContactForm({
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={status === "sending"}>
+      <div className="space-y-4">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-canvas/30 bg-canvas/[0.06] px-6 py-3.5 font-medium text-canvas transition-colors hover:border-canvas hover:bg-canvas/15 disabled:opacity-50"
+        >
           {status === "sending" ? t("sending") : t("submit")}
-        </Button>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+        </button>
         {status === "error" ? (
-          <p role="alert" className="text-sm font-medium text-amber-deep">
+          <p role="alert" className="text-sm font-medium text-amber">
             {t("errorBody")}{" "}
             <a
               href={`mailto:${email}`}

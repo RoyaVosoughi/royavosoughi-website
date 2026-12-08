@@ -341,7 +341,7 @@
     "bookCta": "Pick a time and pay €29",
     "metaDescription": "Tell Roya Vosoughi what you're trying to solve. A personal reply within two business days with an honest view of whether AI is the right fit.",
     "eyebrow": "Contact",
-    "title": "Tell me what you're trying to solve.",
+    "title": "Tell me what you're trying to <em>solve</em>.",
     "intro": "Share a few lines about your business and the problem. I'll reply personally within two business days with an honest view of whether AI is the right fit.",
     "emailLabel": "Email",
     "responseLabel": "Response time",
