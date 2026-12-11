@@ -79,6 +79,7 @@ export async function generateMetadata({
       languages: {
         en: "/en",
         fa: "/fa",
+        it: "/it",
         "x-default": "/en",
       },
     },
@@ -88,7 +89,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       url: `/${locale}`,
-      locale: locale === "fa" ? "fa_IR" : "en_US",
+      locale: locale === "fa" ? "fa_IR" : locale === "it" ? "it_IT" : "en_US",
     },
     twitter: {
       card: "summary_large_image",

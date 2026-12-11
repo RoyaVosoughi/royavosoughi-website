@@ -19,7 +19,7 @@ export async function generateMetadata({
     description: t("metaDescription"),
     alternates: {
       canonical: `/${locale}/chat`,
-      languages: { en: "/en/chat", fa: "/fa/chat", "x-default": "/en/chat" },
+      languages: { en: "/en/chat", fa: "/fa/chat", it: "/it/chat", "x-default": "/en/chat" },
     },
   };
 }

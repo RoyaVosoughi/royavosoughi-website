@@ -31,6 +31,7 @@ export type Project = {
   };
   en: ProjectCopy;
   fa: ProjectCopy;
+  it: ProjectCopy;
 };
 
 export const projects: Project[] = [
@@ -45,16 +46,23 @@ export const projects: Project[] = [
     en: {
       title: "This website and its AI assistant",
       problem:
-        "Visitors have questions at any hour. This bilingual site answers them with a chat and voice assistant. You are on it now, so try it.",
+        "Visitors have questions at any hour. This multilingual site answers them with a chat and voice assistant. You are on it now, so try it.",
       learned:
         "A Persian site is more than a translation: right-to-left layout and typography need their own design work.",
     },
     fa: {
       title: "همین وب‌سایت و دستیار هوشمندش",
       problem:
-        "بازدیدکننده‌ها هر ساعتی ممکن است سؤال داشته باشند. این سایت دوزبانه با دستیار متنی و صوتی جوابشان را می‌دهد. همین حالا داخلش هستید، امتحانش کنید.",
+        "بازدیدکننده‌ها هر ساعتی ممکن است سؤال داشته باشند. این سایت چندزبانه با دستیار متنی و صوتی جوابشان را می‌دهد. همین حالا داخلش هستید، امتحانش کنید.",
       learned:
         "سایت فارسی فقط ترجمه نیست: چیدمان راست‌به‌چپ و تایپوگرافی، طراحی جداگانه می‌خواهند.",
+    },
+    it: {
+      title: "Questo sito e il suo assistente IA",
+      problem:
+        "I visitatori possono avere domande a qualsiasi ora. Questo sito multilingue risponde con un assistente via chat e voce. Ci si trova dentro proprio ora: lo provi.",
+      learned:
+        "Un sito persiano è più di una traduzione: l'impaginazione da destra a sinistra e la tipografia richiedono un lavoro di progettazione a sé.",
     },
   },
   {
@@ -78,6 +86,13 @@ export const projects: Project[] = [
         "فعال نگه داشتن همه‌ی شبکه‌های اجتماعی هر هفته ساعت‌ها وقت می‌برد. این استودیو از یک ایده، پست، کاروسل و ویدیوی تدوین‌شده با لحن خودتان می‌سازد و بدون تأیید شما چیزی منتشر نمی‌کند.",
       learned:
         "هوش مصنوعی سریع پیش‌نویس می‌نویسد، اما حرف آخر باید با آدم بماند: هر تأیید به همان نسخه‌ای که دیده‌اید گره خورده است.",
+    },
+    it: {
+      title: "Studio di produzione di contenuti",
+      problem:
+        "Tenere attivi tutti i social richiede ogni settimana ore di lavoro. Questo studio trasforma un'idea in post, caroselli e video montati con la sua voce, e non pubblica nulla senza la sua approvazione.",
+      learned:
+        "L'IA scrive bozze in fretta, ma l'ultima parola deve restare a una persona: ogni approvazione è legata alla versione esatta che ha visto.",
     },
   },
 ];

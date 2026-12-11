@@ -19,7 +19,7 @@ const ContactSchema = z.object({
   budget: z.enum(options.budget),
   preferredTime: z.enum(options.preferredTime).optional().or(z.literal("")),
   message: z.string().trim().min(30).max(4000),
-  locale: z.enum(["en", "fa"]).default("en"),
+  locale: z.enum(["en", "fa", "it"]).default("en"),
   subject: z.string().trim().max(80).optional().or(z.literal("")),
   /**
    * Honeypot: hidden from humans, irresistible to naive bots.

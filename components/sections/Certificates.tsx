@@ -28,7 +28,7 @@ const linkClass =
 export async function Certificates({ locale }: { locale: string }) {
   const t = await getTranslations("aboutPage.certificates");
   const formatDate = new Intl.DateTimeFormat(
-    locale === "fa" ? "fa-IR-u-ca-gregory" : "en-GB",
+    locale === "fa" ? "fa-IR-u-ca-gregory" : locale === "it" ? "it-IT" : "en-GB",
     { month: "long", year: "numeric", timeZone: "UTC" },
   );
 

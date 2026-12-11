@@ -11,7 +11,7 @@
  * real to share.
  */
 
-type Locale = "en" | "fa";
+type Locale = "en" | "fa" | "it";
 type Role = "user" | "assistant";
 
 interface DisplayMessage {
@@ -148,17 +148,48 @@ if (!(window as unknown as { __royaChatWidgetLoaded?: boolean }).__royaChatWidge
       feedbackSkip: "رد شدن",
       feedbackThanks: "ممنون — این به بهترشدن دستیار کمک می‌کند.",
     },
+    it: {
+      assistantName: "Nura",
+      assistantRole: "L'assistente IA di Roya",
+      greetingTitle: "Buongiorno! Sono Nura",
+      greetingBody: "L'assistente IA di Roya. Mi chieda del suo lavoro, dei suoi progetti o di come contattarla.",
+      openChat: "Apri la chat",
+      closeChat: "Chiudi la chat",
+      inputPlaceholder: "Scriva un messaggio…",
+      send: "Invia",
+      sending: "Invio in corso…",
+      thinking: "Sto pensando…",
+      errorBody: "Non è andata a buon fine. Riprovi tra un attimo.",
+      rateLimited: "Ha inviato molti messaggi in poco tempo: attenda qualche minuto.",
+      notConfigured: "La chat al momento non è disponibile.",
+      waitingForHuman: "Un membro del team risponderà qui a breve.",
+      endedTitle: "Grazie per averci scritto!",
+      endedBody: "Le auguro una buona giornata.",
+      rateQuestion: "Com'è andata questa conversazione?",
+      thanksForRating: "Grazie per il suo riscontro!",
+      checkInNudge: "È ancora lì? Posso aiutarla con qualcos'altro?",
+      stop: "Interrompi",
+      stopped: "Interrotto",
+      feedbackReasonTitle: "Cosa non ha funzionato?",
+      feedbackReasonPlaceholder: "Ci dica di più (facoltativo)",
+      feedbackSend: "Invia",
+      feedbackSkip: "Salta",
+      feedbackThanks: "Grazie: questo aiuta a migliorare l'assistente.",
+    },
   };
 
   /** Kept outside STRINGS because STRINGS is string-valued only. */
   const FEEDBACK_REASONS: Record<Locale, string[]> = {
     en: ["Wrong or made-up information", "Didn't answer my question", "Too long or unclear", "Something else"],
     fa: ["اطلاعات نادرست یا ساختگی", "به سؤالم جواب نداد", "طولانی یا نامفهوم", "دلیل دیگر"],
+    it: ["Informazioni sbagliate o inventate", "Non ha risposto alla mia domanda", "Troppo lunga o poco chiara", "Altro"],
   };
 
   function detectLocale(): Locale {
     const lang = (document.documentElement.lang || navigator.language || "en").toLowerCase();
-    return lang.startsWith("fa") ? "fa" : "en";
+    if (lang.startsWith("fa")) return "fa";
+    if (lang.startsWith("it")) return "it";
+    return "en";
   }
 
   let locale = detectLocale();
@@ -530,10 +561,10 @@ if (!(window as unknown as { __royaChatWidgetLoaded?: boolean }).__royaChatWidge
       COLORS.onAccent = textOn(config.primaryColor);
     }
     const positionSide = config?.position === "bottom-start" ? "start" : "end";
-    const starters = (locale === "fa" ? config?.quickRepliesFa : config?.quickRepliesEn) ?? [];
+    const starters = (locale === "fa" ? config?.quickRepliesFa : locale === "en" ? config?.quickRepliesEn : []) ?? [];
     /** Body of the empty-state greeting: the admin-editable widget_config.welcome_message_* when set, else the built-in default. Read per render so a locale switch picks the right language. */
     const greetingBody = () =>
-      (locale === "fa" ? config?.welcomeMessageFa : config?.welcomeMessageEn) || t("greetingBody");
+      (locale === "fa" ? config?.welcomeMessageFa : locale === "en" ? config?.welcomeMessageEn : null) || t("greetingBody");
 
     const host = document.createElement("div");
     host.setAttribute("dir", dir);

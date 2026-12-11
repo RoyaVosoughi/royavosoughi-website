@@ -1,0 +1,736 @@
+{
+  "meta": {
+    "title": "Roya Vosoughi — Riprenda il suo tempo",
+    "description": "Realizzo applicazioni affidabili basate sull'intelligenza artificiale per le aziende che hanno bisogno che funzionino davvero. Consegnate in tempo, documentate e supportate anche dopo la consegna."
+  },
+  "nav": {
+    "home": "Roya Vosoughi — home",
+    "homeNav": "Home",
+    "primary": "Principale",
+    "services": "Servizi",
+    "process": "Come lavoro",
+    "projects": "Progetti",
+    "blog": "Blog",
+    "about": "Chi sono",
+    "chat": "Chat",
+    "contact": "Contatti",
+    "cta": "Prenoti una consulenza",
+    "menu": "Apri il menu",
+    "close": "Chiudi il menu",
+    "skipToContent": "Vai al contenuto",
+    "theme": "Attiva o disattiva il tema scuro",
+    "signIn": "Accedi",
+    "account": "Account"
+  },
+  "hero": {
+    "eyebrow": "Riprenda il suo tempo",
+    "visionA": "La visione",
+    "visionB": "dell'ingegneria",
+    "visionIs": "è",
+    "visionHuman": "umana",
+    "visionAI": "IA",
+    "lineA": "Riprenda",
+    "lineB": "il suo tempo.",
+    "subtitle": "Sono un'ingegnera del software e realizzo assistenti di intelligenza artificiale per le aziende. Ogni assistente si fa carico di un lavoro preciso che il suo team svolge a mano, dalle risposte ai clienti alle attività ripetitive d'ufficio.",
+    "ctaPrimary": "Prenoti una consulenza",
+    "ctaSecondary": "Veda i miei lavori",
+    "credential": "Ingegnera IA e sviluppatrice software",
+    "codeCardLabel": "Esempio illustrativo: un agente IA che risponde dai documenti dell'azienda, non a caso",
+    "askLabel": "Chieda a Nura, la mia assistente IA, del suo progetto",
+    "askPlaceholder": "Chieda a Nura del suo progetto…",
+    "askSubmit": "Chieda a Nura",
+    "glassName": "Nura",
+    "glassQuestion": "Può rispondere dai nostri documenti?",
+    "glassAnswer": "Sì: si basa sui suoi file, cita le fonti e dice «non lo so» quando i documenti non coprono la domanda.",
+    "glassLabel": "Esempio illustrativo di un assistente che risponde dai documenti di un'azienda",
+    "announce": "Consulenza di 45 minuti — 29 €. Una telefonata mirata, senza pressioni commerciali.",
+    "announceLink": "La richieda",
+    "ctaChat": "Oppure chieda prima a Nura",
+    "glassBadge": "A titolo di esempio: 12 ore recuperate questa settimana",
+    "directRole": "Ingegnera del software",
+    "directName": "Roya Vosoughi",
+    "directCta": "Scriva direttamente",
+    "directPhotoAlt": "Roya Vosoughi",
+    "checklistLink": "Non vuole ancora prenotare? Scopra dove sta perdendo tempo →"
+  },
+  "proof": {
+    "title": "Come lavoro",
+    "onTime": "Tempi e costi chiari",
+    "real": "Un sistema funzionante, non una demo",
+    "custom": "Costruito sul suo lavoro",
+    "support": "Supporto dopo il lancio"
+  },
+  "services": {
+    "metaTitle": "Servizi",
+    "metaDescription": "I servizi IA di Roya Vosoughi: sessioni di consulenza, automazione, agenti su misura, sistemi multi-agente, CRM e pannelli di gestione.",
+    "eyebrow": "Servizi",
+    "title": "Da una sessione di consulenza a un team di agenti.",
+    "intro": "Sei modi per far funzionare davvero l'IA nella sua azienda. Scelga quello più vicino al suo problema e invii una richiesta.",
+    "homeIntro": "Sei modi per far funzionare davvero l'IA nella sua azienda. Scelga quello più vicino al suo problema.",
+    "teaserLink": "Veda tutti i servizi",
+    "cta": "Iscrizione / Richiesta",
+    "labels": {
+      "for": "Per chi",
+      "problem": "Problema",
+      "deliverable": "Cosa riceve",
+      "duration": "Durata",
+      "price": "Prezzo",
+      "tech": "Realizzato con"
+    },
+    "items": {
+      "consulting": {
+        "name": "Sessione di consulenza",
+        "for": "Un responsabile, o un dipendente, che vuole iniziare a usare l'IA.",
+        "problem": "Non sa quali miglioramenti l'IA potrebbe portare al suo lavoro.",
+        "deliverable": "Una sessione di 45 minuti per analizzare il suo modo di lavorare, seguita, pochi giorni dopo, da una proposta scritta con opportunità e soluzioni.",
+        "duration": "Una sessione più alcuni giorni lavorativi.",
+        "price": "29 €."
+      },
+      "automation": {
+        "name": "Automazione",
+        "tech": "Python · LLM",
+        "for": "Chi ogni giorno deve svolgere lo stesso insieme di attività ripetitive.",
+        "problem": "Molto tempo se ne va in quel flusso di lavoro ripetitivo, ogni singolo giorno.",
+        "deliverable": "Un sistema automatico che svolge quelle attività al posto suo, a un orario stabilito ogni giorno.",
+        "duration": "Da qualche settimana fino a diversi mesi, supporto incluso.",
+        "price": "Definito dopo la sessione di consulenza."
+      },
+      "agent": {
+        "name": "Creazione di agenti",
+        "tech": "Python · LLM · RAG (risposte dai suoi documenti)",
+        "for": "Chi ha un processo che richiede diversi giorni per essere completato.",
+        "problem": "Ogni passaggio dell'attività deve essere controllato di persona.",
+        "deliverable": "Un agente che verifica ogni dettaglio del processo nel rispetto del suo marchio personale e le sottopone il risultato per l'approvazione.",
+        "duration": "Circa 3–4 settimane.",
+        "price": "Definito dopo la sessione di consulenza."
+      },
+      "multiAgent": {
+        "name": "Multi-agente",
+        "tech": "Python · LLM · RAG (risposte dai suoi documenti)",
+        "for": "Clienti soddisfatti della propria automazione e del proprio agente che vogliono andare oltre.",
+        "problem": "Processi sparsi in tutta l'azienda.",
+        "deliverable": "Più agenti con compiti indipendenti e un agente coordinatore per l'approvazione finale.",
+        "duration": "6–8 settimane.",
+        "price": "Definito dopo la sessione di consulenza."
+      },
+      "crm": {
+        "name": "CRM",
+        "tech": "Next.js · Supabase · LLM",
+        "for": "Un'azienda con contatti e clienti sparsi tra email, chat e fogli di calcolo.",
+        "problem": "I contatti si perdono e i follow-up vengono dimenticati.",
+        "deliverable": "Un unico posto per ogni contatto, cliente e trattativa. Il suo assistente IA aggiunge automaticamente i nuovi contatti, li valuta con un punteggio e scrive un riepilogo di ogni cliente.",
+        "duration": "Circa 4–6 settimane.",
+        "price": "Definito dopo la sessione di consulenza."
+      },
+      "adminPanel": {
+        "name": "Pannello di gestione",
+        "tech": "Next.js · Supabase · LLM",
+        "for": "Un responsabile che vuole vedere come vanno l'azienda e il team senza dover rincorrere le persone per gli aggiornamenti.",
+        "problem": "Numeri e report stanno in strumenti diversi, quindi nessuno ha il quadro completo.",
+        "deliverable": "Una dashboard privata con i suoi numeri chiave, le attività e i report in un unico posto, con ruoli diversi perché ciascuno veda solo ciò che gli serve.",
+        "duration": "Circa 4–6 settimane.",
+        "price": "Definito dopo la sessione di consulenza."
+      }
+    },
+    "form": {
+      "title": "Iscrizione / Richiesta",
+      "requiredNote": "Tutti i campi sono obbligatori.",
+      "serviceLabel": "Servizio selezionato",
+      "nameLabel": "Nome",
+      "businessLabel": "Nome dell'azienda",
+      "contactLabel": "Numero di telefono o ID Telegram",
+      "contactPlaceholder": "+… oppure @nomeutente",
+      "emailLabel": "Email",
+      "messageLabel": "Qual è l'attività più importante che vorrebbe migliorare con l'IA?",
+      "requiredError": "Compili questo campo.",
+      "emailError": "Inserisca un indirizzo email valido.",
+      "submit": "Invia la richiesta",
+      "sending": "Invio in corso…",
+      "close": "Chiudi",
+      "successTitle": "Richiesta ricevuta",
+      "successBody": "La sua richiesta è stata inviata. La contatterò entro due giorni lavorativi.",
+      "errorBody": "Non è andata a buon fine. Riprovi, oppure mi scriva direttamente a"
+    },
+    "showcase": {
+      "eyebrow": "Lavori reali",
+      "title": "Lo veda in funzione.",
+      "intro": "I progetti dietro ogni servizio. Trascini l'anello, oppure clicchi su un'immagine per portarla in primo piano.",
+      "carouselLabel": "Esempi di lavori reali",
+      "watch": "Guardi la demo",
+      "listen": "Ascolti Nura",
+      "viewFull": "Veda l'immagine intera",
+      "close": "Chiudi",
+      "captions": "Sottotitoli in italiano",
+      "items": {
+        "proposal": {
+          "title": "Da una sessione di 45 minuti a un piano scritto.",
+          "body": "Dopo la sessione riceve una proposta scritta: cosa automatizzare, come e in quanto tempo. (Nome del cliente nascosto.)",
+          "alt": "Prima pagina di una proposta scritta per un sistema di contenuti automatizzato, con il nome del cliente rimosso"
+        },
+        "emailReport": {
+          "title": "La sua casella di posta, riassunta ogni mattina.",
+          "body": "Ogni giorno un agente legge le nuove email, le ordina in base a ciò che richiede la sua attenzione e invia un unico breve report.",
+          "alt": "Schema: ogni mattina un agente IA legge le nuove email, le divide in urgenti, da rispondere e informative, e invia un report quotidiano"
+        },
+        "chatbot": {
+          "title": "Un assistente per il sito che risponde come farebbe il suo team.",
+          "body": "Nura risponde ai visitatori usando i contenuti del sito, giorno e notte, e trasforma i visitatori interessati in contatti.",
+          "alt": "Nura, l'assistente chat del sito, mentre risponde a una domanda sui servizi"
+        },
+        "voice": {
+          "title": "Lo stesso assistente, in una chiamata vocale.",
+          "body": "I visitatori possono parlare invece di scrivere. Prema play per ascoltare Nura.",
+          "alt": "La finestra della chiamata vocale di Nura mentre sta parlando"
+        },
+        "rag": {
+          "title": "Risposte dai suoi documenti, con le fonti.",
+          "body": "Ogni risposta nasce dai suoi file, e può vedere esattamente quali parti sono state usate.",
+          "alt": "Una domanda, la risposta dell'assistente e i sei passaggi di documento da cui è stata costruita"
+        },
+        "studio": {
+          "title": "Un team di contenuti fatto di agenti.",
+          "body": "Entra un'idea; gli agenti scrivono la sceneggiatura, i post per LinkedIn, Telegram e Instagram, e il video. Nulla viene pubblicato finché non lo approva.",
+          "alt": "Mappa di uno studio di contenuti in cui un cercatore di idee, un autore di scenari, gli autori per canale e gli agenti video alimentano la pubblicazione"
+        },
+        "crmLeads": {
+          "title": "Ogni nuovo contatto, valutato dall'IA.",
+          "body": "I contatti del suo chatbot e dell'agente vocale arrivano qui automaticamente, con un punteggio IA per sapere chi contattare per primo. (Con dati di esempio.)",
+          "alt": "Tabella dei contatti del CRM con punteggi IA, con dati di esempio"
+        },
+        "crmDeals": {
+          "title": "La sua pipeline di vendita a colpo d'occhio.",
+          "body": "Sposti ogni trattativa da Nuova a Conclusa, con un prossimo passo suggerito su ogni scheda. (Con dati di esempio.)",
+          "alt": "Bacheca delle trattative del CRM con le fasi della pipeline, con dati di esempio"
+        },
+        "crmContact": {
+          "title": "L'intera storia di ogni cliente.",
+          "body": "Ogni chiamata, riunione e nota in un'unica cronologia, con un riepilogo IA in cima. (Con dati di esempio.)",
+          "alt": "Pagina di un contatto del CRM con un riepilogo IA e una cronologia, con dati di esempio"
+        },
+        "dashboard": {
+          "title": "La sua azienda su un solo schermo.",
+          "body": "Conversazioni, contatti, attività e costi in un'unica dashboard, con ruoli perché ciascuno veda ciò che gli serve.",
+          "alt": "Dashboard del pannello di gestione con numeri chiave e grafici"
+        }
+      }
+    },
+    "seeWorking": "Lo veda in funzione"
+  },
+  "process": {
+    "eyebrow": "Come funziona",
+    "title": "Da un modulo a un piano, in quattro passi.",
+    "intro": "Nessuna telefonata commerciale, nessuna pressione: solo un percorso chiaro per capire se l'IA vale il suo tempo.",
+    "steps": {
+      "request": {
+        "name": "Invii una richiesta",
+        "body": "Compili il modulo qui sotto descrivendo ciò che vuole risolvere. Servono circa due minuti."
+      },
+      "reply": {
+        "name": "Riceva una risposta personale",
+        "body": "Leggo ogni messaggio di persona e rispondo entro due giorni lavorativi, anche quando la risposta onesta è che non sono la persona giusta."
+      },
+      "call": {
+        "name": "Consulenza di 45 minuti — 29 €",
+        "body": "Una telefonata mirata sulla sua attività e su dove l'IA serve davvero, e, altrettanto spesso, dove non serve."
+      },
+      "roadmap": {
+        "name": "Una tabella di marcia scritta",
+        "body": "Un riepilogo che può condividere con il suo team: cosa vale la pena costruire, più o meno in quanto tempo e cosa potrebbe andare storto."
+      }
+    }
+  },
+  "projects": {
+    "eyebrow": "Progetti",
+    "title": "Un portfolio che può far girare.",
+    "intro": "Lavori reali al posto delle promesse: ogni progetto include il codice sorgente e la documentazione, così può verificarne la qualità di persona prima di decidere.",
+    "learnedLabel": "Cosa ho imparato:",
+    "liveDemo": "Demo online",
+    "sourceCode": "Codice sorgente",
+    "followGithub": "Mi segua su GitHub",
+    "ctaTitle": "Ha visto qualcosa di simile al suo problema?",
+    "ctaButton": "Ne parliamo"
+  },
+  "about": {
+    "eyebrow": "Chi sono",
+    "title": "Sono Roya.",
+    "p1": "Ingegnera IA e sviluppatrice software. Costruisco strumenti per il lavoro vero.",
+    "p2": "Progetto, realizzo e supporto assistenti IA, agenti e automazioni per le aziende.",
+    "quote": "Fatto per essere usato, non solo mostrato.",
+    "readMore": "Di più su di me",
+    "photoAlt": "Ritratto di Roya Vosoughi"
+  },
+  "aboutPage": {
+    "metaTitle": "Chi sono",
+    "metaDescription": "Roya Vosoughi — ingegnera IA e sviluppatrice software che realizza assistenti e agenti IA per liberare le piccole imprese dal lavoro ripetitivo.",
+    "eyebrow": "Chi sono",
+    "title": "Il suo tempo dovrebbe andare al lavoro che solo lei può fare.",
+    "lead": "Sono Roya, ingegnera IA e sviluppatrice software. Realizzo assistenti IA, agenti e automazioni che si occupano di tutto il resto, cioè del lavoro ripetitivo.",
+    "p1": "Ogni progetto parte da una domanda: quale attività le sta portando via tempo? Poi costruisco lo strumento più piccolo che faccia bene quel lavoro, adattato al suo modo di lavorare e con limiti chiari su ciò che l'IA può decidere da sola.",
+    "p2": "Non deve fidarsi sulla parola. I miei progetti includono codice sorgente e documentazione, così può verificarne la qualità prima di decidere. E quando lo strumento le viene consegnato, resto a supportarlo.",
+    "p3": "Mi sono laureata al Politecnico di Torino in Intelligenza Artificiale e Ingegneria del Software.",
+    "certificates": {
+      "eyebrow": "Certificati",
+      "title": "I corsi che ho completato.",
+      "view": "Veda il certificato",
+      "verify": "Verifichi online"
+    },
+    "ctaTitle": "Ha qualcosa che vorrebbe far realizzare?",
+    "ctaBody": "Mi racconti qual è il problema. Se non sono la persona giusta, glielo dirò e le indicherò un'alternativa migliore.",
+    "ctaPrimary": "Mi contatti"
+  },
+  "chatPage": {
+    "metaTitle": "Chat",
+    "metaDescription": "Chieda dei servizi di Roya Vosoughi, del suo lavoro e di come contattarla.",
+    "eyebrow": "Chat",
+    "title": "Mi chieda quello che vuole.",
+    "lead": "Nura, la mia assistente IA, conosce i miei servizi, il mio percorso e i miei progetti. Faccia una domanda, oppure racconti a Nura a cosa sta lavorando."
+  },
+  "chat": {
+    "greetingTitle": "Buongiorno! Sono Nura 👋",
+    "assistantRole": "L'assistente IA di Roya",
+    "inputPlaceholder": "Scriva un messaggio…",
+    "send": "Invia",
+    "sending": "Invio in corso…",
+    "thinking": "Sto pensando…",
+    "errorBody": "Non è andata a buon fine. Riprovi, oppure mi scriva direttamente per email.",
+    "retry": "Riprovi",
+    "emptyState": "Mi saluti, oppure chieda dei servizi, dei progetti o di come prenotare una consulenza.",
+    "disclaimer": "Questo assistente può commettere errori. Per le questioni importanti, confermi via email.",
+    "rateLimited": "Ha inviato molti messaggi in poco tempo: attenda qualche minuto e riprovi.",
+    "notConfigured": "La chat non è ancora attiva. Mi scriva direttamente via email: leggo ogni messaggio.",
+    "starters": [
+      "Quali servizi offre Roya?",
+      "Può parlarmi di un progetto recente?",
+      "Come funziona una consulenza?",
+      "Roya è disponibile per nuovi progetti?"
+    ],
+    "sourcesLabel": "Fonti",
+    "requestConsultation": "Richieda una consulenza",
+    "consultationMessage": "Vorrei prenotare una consulenza.",
+    "waitingForHuman": "Roya le risponderà qui di persona a breve.",
+    "newChat": "Nuova chat",
+    "stop": "Interrompi",
+    "stopped": "Interrotto",
+    "feedbackReasonTitle": "Cosa non ha funzionato?",
+    "feedbackReasons": [
+      "Informazioni sbagliate o inventate",
+      "Non ha risposto alla mia domanda",
+      "Troppo lunga o poco chiara",
+      "Altro"
+    ],
+    "feedbackReasonPlaceholder": "Ci dica di più (facoltativo)",
+    "feedbackSend": "Invia",
+    "feedbackSkip": "Salta",
+    "feedbackThanks": "Grazie: questo aiuta Roya a migliorare l'assistente."
+  },
+  "voice": {
+    "start": "Avvia una chiamata vocale",
+    "title": "Chiamata vocale con Nura",
+    "name": "Nura",
+    "role": "L'assistente vocale di Roya",
+    "close": "Termina la chiamata",
+    "connecting": "Connessione in corso…",
+    "listening": "In ascolto…",
+    "speaking": "Sta parlando…",
+    "ending": "Chiusura della chiamata…",
+    "errorBody": "Non è stato possibile collegare la chiamata. Controlli il permesso del microfono e riprovi."
+  },
+  "contact": {
+    "metaTitle": "Richieda una consulenza",
+    "bookTitle": "Prenoti la sua consulenza di 45 minuti",
+    "bookCta": "Scelga un orario e paghi 29 €",
+    "metaDescription": "Racconti a Roya Vosoughi che cosa sta cercando di risolvere. Una risposta personale entro due giorni lavorativi, con un parere onesto su se l'IA sia la soluzione giusta.",
+    "eyebrow": "Contatti",
+    "title": "Mi racconti che cosa sta cercando di <em>risolvere</em>.",
+    "intro": "Scriva qualche riga sulla sua attività e sul problema. Le risponderò di persona entro due giorni lavorativi con un parere onesto su se l'IA sia la soluzione giusta.",
+    "emailLabel": "Email",
+    "responseLabel": "Tempi di risposta",
+    "responseValue": "Entro due giorni lavorativi. Sempre una risposta vera, anche quando la risposta è no.",
+    "nameLabel": "Il suo nome",
+    "namePlaceholder": "Maria Rossi",
+    "nameError": "Inserisca il suo nome: almeno 2 caratteri.",
+    "companyLabel": "Nome dell'azienda",
+    "companyPlaceholder": "La sua azienda o il suo progetto",
+    "optional": "(facoltativo)",
+    "businessStageLabel": "Fase dell'attività",
+    "businessStageOptions": {
+      "idea": "Solo un'idea",
+      "early": "Fase iniziale",
+      "growing": "In crescita",
+      "established": "Consolidata"
+    },
+    "preferredTimeLabel": "Momento migliore per contattarla",
+    "preferredTimeOptions": {
+      "morning": "Mattina",
+      "afternoon": "Pomeriggio",
+      "evening": "Sera"
+    },
+    "selectPlaceholder": "Selezioni…",
+    "messageLabel": "Descriva il problema",
+    "messagePlaceholder": "Che cosa succede oggi, quanto le costa (in tempo, denaro, clienti) e come sarebbe una situazione «risolta». Non servono dettagli tecnici.",
+    "messageError": "Aggiunga qualche dettaglio: almeno 30 caratteri.",
+    "emailError": "Inserisca un indirizzo email valido.",
+    "submit": "Invia il messaggio",
+    "sending": "Invio in corso…",
+    "successTitle": "Messaggio inviato.",
+    "successBody": "Grazie: le risponderò entro due giorni lavorativi.",
+    "errorBody": "Non è andata a buon fine. Mi scriva direttamente a",
+    "formErrorSummary": "Corregga il campo evidenziato prima di inviare.",
+    "fallbackIntro": "Il modulo di contatto non è ancora attivo. Mi scriva direttamente via email: leggo ogni messaggio.",
+    "requiredNote": "Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi. Servono circa tre minuti, e fanno sì che la nostra prima chiamata parta dal suo problema invece che dalle presentazioni.",
+    "groupYou": "Su di lei",
+    "groupBusiness": "La sua azienda",
+    "groupProject": "Il suo progetto",
+    "roleLabel": "Il suo ruolo",
+    "roleOptions": {
+      "founder": "Fondatore o titolare",
+      "manager": "Responsabile o capo team",
+      "technical": "Tecnico (sviluppatore, IT, dati)",
+      "other": "Altro"
+    },
+    "companyError": "Inserisca il nome della sua azienda o del suo progetto.",
+    "industryLabel": "Settore",
+    "industryOptions": {
+      "retail": "Commercio al dettaglio ed e-commerce",
+      "services": "Servizi professionali (legale, finanza, consulenza)",
+      "healthcare": "Sanità",
+      "education": "Istruzione e formazione",
+      "realEstate": "Immobiliare",
+      "hospitality": "Ospitalità e viaggi",
+      "manufacturing": "Produzione e logistica",
+      "marketing": "Marketing e media",
+      "tech": "Software e tecnologia",
+      "other": "Altro"
+    },
+    "companySizeLabel": "Dimensione del team",
+    "companySizeOptions": {
+      "solo": "Solo io",
+      "small": "2–10 persone",
+      "medium": "11–50 persone",
+      "large": "51–200 persone",
+      "enterprise": "Più di 200 persone"
+    },
+    "needTypeLabel": "Di cosa ha bisogno?",
+    "needTypeOptions": {
+      "documents": "Rispondere a domande a partire dai nostri documenti e dati",
+      "support": "Un assistente o un chatbot per l'assistenza clienti",
+      "automation": "Automatizzare un flusso di lavoro ripetitivo",
+      "agent": "Un agente IA per un compito specifico",
+      "unsure": "Non so ancora: ho bisogno di un consiglio"
+    },
+    "currentApproachLabel": "Come gestite la cosa oggi?",
+    "currentApproachOptions": {
+      "manual": "A mano, con il nostro team",
+      "tool": "Con un software esistente che non basta",
+      "otherAi": "Abbiamo provato uno strumento IA o un altro fornitore",
+      "none": "Non lo facciamo ancora: è una nuova esigenza"
+    },
+    "timelineLabel": "Quando vuole iniziare?",
+    "timelineOptions": {
+      "asap": "Il prima possibile",
+      "quarter": "Entro 1–3 mesi",
+      "half": "Tra 3–6 mesi",
+      "exploring": "Per ora sto solo valutando"
+    },
+    "budgetLabel": "Budget indicativo",
+    "budgetOptions": {
+      "under2k": "Meno di 2.000 €",
+      "from2to5k": "2.000–5.000 €",
+      "from5to15k": "5.000–15.000 €",
+      "over15k": "Più di 15.000 €",
+      "unsure": "Non so ancora"
+    },
+    "selectError": "Scelga un'opzione."
+  },
+  "footer": {
+    "tagline": "Riprenda il suo tempo.",
+    "siteLinks": "Sito",
+    "elsewhere": "Altrove",
+    "rights": "Tutti i diritti riservati.",
+    "ctaTitle": "Facciamo partire il suo <accent>progetto?</accent>",
+    "ctaBody": "Parliamo della sua visione e costruiamo insieme qualcosa di straordinario. Mi contatti oggi stesso."
+  },
+  "notFound": {
+    "title": "Questa pagina non esiste.",
+    "body": "Il link potrebbe essere vecchio, oppure la pagina potrebbe non essere ancora stata creata.",
+    "cta": "Torna alla home"
+  },
+  "blog": {
+    "metaTitle": "Blog — IA pratica per problemi aziendali reali",
+    "metaDescription": "Note brevi e pratiche su come mettere l'IA al lavoro in un'azienda vera: cosa costruire, cosa evitare e come capire se ha funzionato.",
+    "eyebrow": "Blog",
+    "title": "Note pratiche sull'IA che funziona.",
+    "intro": "Ciò che imparo costruendo strumenti IA per aziende vere: cosa costruire, cosa evitare e come capire se ha funzionato. Senza clamore.",
+    "emptyState": "I primi articoli sono in preparazione. Compariranno qui solo quando varranno il suo tempo.",
+    "readMore": "Legga l'articolo",
+    "minutes": "{count} min di lettura",
+    "backToBlog": "← Tutti gli articoli",
+    "englishOnly": "Gli articoli sono scritti in inglese.",
+    "otherLanguage": "Leggi in inglese",
+    "ctaTitle": "Ha un problema come questo nella sua azienda?",
+    "ctaBody": "Lo porti a una consulenza di 45 minuti (29 €): scopriremo insieme se l'IA è la risposta giusta.",
+    "ctaButton": "Richieda una consulenza"
+  },
+  "jobDemo": {
+    "title": "Veda un assistente al lavoro",
+    "intro": "Scelga un compito. L'assistente lo prepara, lei lo approva.",
+    "inLabel": "Cosa arriva",
+    "outLabel": "Cosa riceve in cambio",
+    "working": "Preparazione della bozza…",
+    "approve": "Approva",
+    "approved": "Approvato",
+    "waiting": "Non viene inviato nulla finché non lo approva.",
+    "note": "Esempio illustrativo con dettagli inventati.",
+    "jobs": {
+      "reply": {
+        "tab": "Rispondere a un cliente",
+        "from": "Nuovo messaggio da un cliente",
+        "incoming": [
+          "«Buongiorno, consegnate anche il sabato? E quanto costa?»"
+        ],
+        "resultTitle": "Risposta pronta da inviare",
+        "result": [
+          "Buongiorno, e grazie per la domanda.",
+          "Sì, consegniamo il sabato tra le 9:00 e le 13:00.",
+          "Costa 8 €, ed è gratis per ordini superiori a 60 €."
+        ],
+        "source": "Fonte: la sua politica di consegna",
+        "after": "La risposta parte verso il cliente.",
+        "channel": "Ricevuto via email"
+      },
+      "quote": {
+        "tab": "Preparare un preventivo",
+        "from": "Appunti di una telefonata",
+        "incoming": [
+          "Ritinteggiatura di un ufficio, 3 stanze",
+          "Circa 120 m² di pareti",
+          "Lo vuole finito prima del 20"
+        ],
+        "resultTitle": "Preventivo pronto da rivedere",
+        "result": [
+          "Preparazione e due mani, 120 m²: 1.440 €",
+          "Vernice e materiali: 260 €",
+          "Totale: 1.700 €",
+          "I lavori durano 3 giorni e finiscono prima del 20."
+        ],
+        "source": "Fonte: il suo listino e il suo calendario",
+        "after": "Il preventivo parte verso il cliente.",
+        "channel": "Scritto dopo una telefonata"
+      },
+      "report": {
+        "tab": "Scrivere il report settimanale",
+        "from": "Questa settimana, sparsa tra i suoi strumenti",
+        "incoming": [
+          "Foglio vendite: 14 nuovi ordini",
+          "Posta in arrivo: 3 richieste ancora senza risposta",
+          "Calendario: 6 incontri con clienti",
+          "Contabilità: 2 fatture scadute"
+        ],
+        "resultTitle": "La sua settimana in una pagina",
+        "result": [
+          "14 ordini e 6 incontri con clienti.",
+          "Serve lei: 3 richieste attendono una risposta.",
+          "Serve lei: 2 fatture sono scadute."
+        ],
+        "source": "Fonte: foglio vendite, posta, calendario, contabilità",
+        "after": "Il report parte verso il suo team.",
+        "channel": "Raccolto da 4 strumenti"
+      }
+    },
+    "inText": "Un messaggio, appunti di una chiamata o numeri, esattamente come le arrivano.",
+    "outText": "Una bozza completa che attende la sua approvazione."
+  },
+  "checklist": {
+    "metaTitle": "Checklist delle perdite di tempo",
+    "metaDescription": "Una verifica gratuita di 2 minuti: scopra dove la sua settimana perde tempo e quali attività potrebbero essere affidate a un agente IA o a un'automazione.",
+    "eyebrow": "Gratis · 2 minuti",
+    "title": "Dove sta perdendo tempo il suo team?",
+    "intro": "Otto domande con risposta sì/no. Il risultato compare subito su questa pagina, senza bisogno di email.",
+    "yes": "Sì",
+    "no": "No",
+    "progress": "{done} risposte su {total}",
+    "submit": "Mostra il mio risultato",
+    "answerAll": "Risponda a tutte le domande per vedere il risultato.",
+    "resultEyebrow": "Il suo risultato",
+    "youSaid": "Ha risposto sì a {count} domande su {total}.",
+    "level0": {
+      "title": "La sua settimana sembra piuttosto ben organizzata.",
+      "body": "Al momento non ci sono perdite evidenti. Se ha comunque la sensazione di avere poco tempo, una consulenza può trovare ciò che la checklist non vede."
+    },
+    "level1": {
+      "title": "Alcune perdite su cui vale la pena intervenire.",
+      "body": "Piccole oggi, ma si ripetono ogni settimana. Sono i punti migliori da cui partire."
+    },
+    "level2": {
+      "title": "Si stanno perdendo ore preziose.",
+      "body": "Diverse attività che potrebbe svolgere una macchina gravano sul suo team. Parta da queste."
+    },
+    "leaksTitle": "Le sue perdite maggiori",
+    "moreLeaks": "+{count} altre che ha spuntato",
+    "bestFit": "La soluzione più adatta",
+    "restart": "Ricomincia",
+    "planTitle": "Vuole il piano completo?",
+    "planBody": "Mi dica dove inviarlo. Trasformerò questo risultato in un breve piano scritto per la sua azienda, con ciò che conviene costruire per primo, e le risponderò di persona.",
+    "nameLabel": "Nome",
+    "emailLabel": "Email",
+    "nameError": "Inserisca il suo nome.",
+    "emailError": "Inserisca un indirizzo email valido.",
+    "send": "Richieda il piano completo",
+    "sending": "Invio in corso…",
+    "sentTitle": "Richiesta ricevuta",
+    "sentBody": "Grazie. Le risponderò di persona entro due giorni lavorativi.",
+    "errorBody": "Non è andata a buon fine. Riprovi, oppure mi scriva direttamente a",
+    "bookLine": "Preferisce parlarne a voce? Prenoti la consulenza di 45 minuti.",
+    "bookCta": "Prenoti una consulenza",
+    "questions": {
+      "q1": {
+        "q": "Lei o il suo team rispondete più volte alle stesse domande dei clienti?",
+        "leak": "Domande ripetute dei clienti",
+        "fix": "Un assistente che risponde dai suoi documenti, con le fonti, e passa a lei i casi più complicati.",
+        "service": "agent"
+      },
+      "q2": {
+        "q": "Copia dati a mano da uno strumento all'altro?",
+        "leak": "Copiare dati tra strumenti",
+        "fix": "Un'automazione che sposta i dati con cadenza regolare, così nessuno deve ribatterli.",
+        "service": "automation"
+      },
+      "q3": {
+        "q": "Rincorre le persone con messaggi per ottenere approvazioni o risposte?",
+        "leak": "Rincorrere le approvazioni",
+        "fix": "Promemoria e smistamento automatici, così le approvazioni le arrivano pronte da firmare.",
+        "service": "automation"
+      },
+      "q4": {
+        "q": "Prepara ogni settimana lo stesso report o riepilogo?",
+        "leak": "Il report settimanale a mano",
+        "fix": "Un'automazione che raccoglie i numeri e scrive il riepilogo a un orario stabilito.",
+        "service": "automation"
+      },
+      "q5": {
+        "q": "Il suo team perde tempo a cercare risposte in vecchi file, chat o email?",
+        "leak": "Cercare le risposte",
+        "fix": "Un agente che trova la risposta nei suoi file e mostra da dove proviene.",
+        "service": "agent"
+      },
+      "q6": {
+        "q": "Un processo richiede giorni perché ogni passaggio ha bisogno del suo controllo personale?",
+        "leak": "Ogni passaggio passa da lei",
+        "fix": "Un agente che verifica ogni dettaglio in base ai suoi standard e le porta solo ciò che richiede una decisione.",
+        "service": "agent"
+      },
+      "q7": {
+        "q": "Le nuove richieste aspettano ore, o giorni, una prima risposta?",
+        "leak": "Prime risposte lente",
+        "fix": "Un agente che risponde subito e pone le domande giuste prima che la richiesta arrivi a lei.",
+        "service": "agent"
+      },
+      "q8": {
+        "q": "Scrive da zero, ogni volta, email, preventivi o post simili?",
+        "leak": "Scrivere da zero",
+        "fix": "Bozze generate con il suo stile e pronte per una rapida revisione.",
+        "service": "automation"
+      }
+    }
+  },
+  "auth": {
+    "register": {
+      "metaTitle": "Crei un account",
+      "eyebrow": "Crei un account",
+      "title": "Si iscriva in un minuto",
+      "intro": "Un solo account per prenotare consulenze e usare i miei servizi."
+    },
+    "signIn": {
+      "metaTitle": "Accedi",
+      "eyebrow": "Accedi",
+      "title": "Ci fa piacere rivederla",
+      "intro": "Acceda al suo account.",
+      "noticeLink": "Quel link non ha potuto farla accedere qui, di solito perché è stato aperto in un altro browser. La sua email è confermata: acceda pure qui sotto."
+    },
+    "forgot": {
+      "metaTitle": "Password dimenticata",
+      "eyebrow": "Password dimenticata",
+      "title": "Reimposti la sua password",
+      "intro": "Inserisca la sua email e le invierò un link per sceglierne una nuova."
+    },
+    "reset": {
+      "metaTitle": "Nuova password",
+      "eyebrow": "Nuova password",
+      "title": "Scelga una nuova password",
+      "intro": "Ne scelga una che non ha mai usato qui."
+    },
+    "account": {
+      "metaTitle": "Il suo account",
+      "eyebrow": "Il suo account",
+      "title": "Salve",
+      "titleNamed": "Salve, {name}",
+      "intro": "Ha effettuato l'accesso.",
+      "nameLabel": "Nome",
+      "emailLabel": "Email",
+      "sinceLabel": "Iscrizione dal",
+      "book": "Prenoti una consulenza",
+      "services": "Veda i servizi",
+      "signOut": "Esci"
+    },
+    "nameLabel": "Nome e cognome",
+    "namePlaceholder": "Il suo nome",
+    "nameError": "Inserisca il suo nome.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "nome@azienda.com",
+    "emailError": "Inserisca un indirizzo email valido.",
+    "passwordLabel": "Password",
+    "newPasswordLabel": "Nuova password",
+    "passwordPlaceholder": "La sua password",
+    "newPasswordPlaceholder": "Almeno {min} caratteri",
+    "passwordRequired": "Inserisca la sua password.",
+    "passwordError": "Usi almeno {min} caratteri.",
+    "showPassword": "Mostra la password",
+    "hidePassword": "Nascondi la password",
+    "forgotLink": "Password dimenticata?",
+    "registerSubmit": "Crea l'account",
+    "signInSubmit": "Accedi",
+    "forgotSubmit": "Invia il link di reimpostazione",
+    "resetSubmit": "Salva la nuova password",
+    "working": "Un attimo…",
+    "haveAccount": "Ha già un account?",
+    "signInLink": "Accedi",
+    "noAccount": "Non ha un account?",
+    "registerLink": "Ne crei uno",
+    "backToSignIn": "Torna all'accesso",
+    "orWith": "oppure",
+    "google": "Continua con Google",
+    "checkInboxTitle": "Controlli la sua posta",
+    "checkInboxRegister": "Ho inviato un link di conferma a {email}. Lo clicchi per attivare il suo account.",
+    "checkInboxReset": "Se esiste un account per {email}, un link di reimpostazione è in arrivo.",
+    "checkInboxSpam": "Non arriva nulla dopo qualche minuto? Controlli la cartella dello spam.",
+    "errorInvalid": "Email e password non corrispondono. Riprovi oppure reimposti la password.",
+    "errorUnconfirmed": "Prima confermi la sua email: il link è nella sua posta.",
+    "errorExists": "Esiste già un account con questa email. Acceda invece.",
+    "errorWeak": "Quella password è troppo facile da indovinare. Ne provi una più lunga.",
+    "errorRateLimit": "Troppi tentativi. Attenda qualche minuto e riprovi.",
+    "errorSamePassword": "È la sua password attuale. Ne scelga una diversa.",
+    "errorGeneric": "Qualcosa è andato storto. Riprovi.",
+    "unavailable": "Gli account non sono al momento disponibili. Usi invece la pagina dei contatti."
+  },
+  "question": {
+    "eyebrow": "Roya Vosoughi",
+    "title": "Ha una domanda?",
+    "nameLabel": "Il suo nome",
+    "namePlaceholder": "Maria Rossi",
+    "emailLabel": "Email",
+    "emailPlaceholder": "lei@esempio.com",
+    "messageLabel": "Messaggio",
+    "messagePlaceholder": "Come posso aiutarla?",
+    "submit": "Invia il messaggio",
+    "sending": "Invio in corso…",
+    "legal": "Uso i suoi dati solo per risponderle. Nessuna newsletter, mai condivisi.",
+    "success": "Messaggio inviato. Le risponderò entro due giorni lavorativi.",
+    "error": "Non è andata a buon fine. Usi invece «Scriva direttamente» per scrivermi su Telegram.",
+    "talkTitle": "Parliamone.",
+    "talkBody": "Mi racconti le sue esigenze: un assistente IA, un'attività ripetitiva o l'idea di un progetto. Rispondo entro due giorni lavorativi.",
+    "quickTitle": "Risposta rapida",
+    "quickBody": "Ogni messaggio riceve una risposta entro due giorni lavorativi.",
+    "stepsTitle": "Prossimi passi chiari",
+    "stepsBody": "Le invierò un piano sintetico con le tempistiche."
+  }
+}

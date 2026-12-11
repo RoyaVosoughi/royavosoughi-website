@@ -21,7 +21,7 @@ export default async function AccountPage({ params }: Params) {
   const t = await getTranslations("auth.account");
   const name = String(user.user_metadata?.full_name ?? "").trim();
   const firstName = name.split(/\s+/)[0] ?? "";
-  const since = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-GB", {
+  const since = new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : locale === "it" ? "it-IT" : "en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",

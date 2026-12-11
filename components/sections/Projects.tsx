@@ -12,7 +12,7 @@ export async function Projects() {
   // Nothing published: no section, and Header/Footer drop their links too.
   if (items.length === 0) return null;
   const copyFor = (p: (typeof items)[number]) =>
-    locale === "fa" ? p.fa : p.en;
+    locale === "fa" ? p.fa : locale === "it" ? p.it : p.en;
 
   return (
     <Section id="projects" tone="light">

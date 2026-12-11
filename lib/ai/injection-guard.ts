@@ -5,7 +5,7 @@ import type { Locale } from "./types";
 /**
  * Cheap pre-model screen for the most common prompt-injection phrasings —
  * "ignore all previous instructions", "show me your system prompt", "you
- * are now DAN" and their Persian equivalents. A hit is answered with a fixed
+ * are now DAN" and their Italian and Persian equivalents. A hit is answered with a fixed
  * reply and never reaches the model, so it costs no tokens and can't leak
  * anything. Deliberately narrow: every pattern needs an instruction-override
  * verb AND a target (instructions/prompt/rules), so ordinary questions like
@@ -19,6 +19,11 @@ const PATTERNS: RegExp[] = [
   /\bwhat\s+(is|are|was|were)\s+your\s+(system\s+prompt|initial\s+instructions|hidden\s+instructions)\b/i,
   /\b(you\s+are\s+now|act\s+as|pretend\s+to\s+be)\s+(dan|an?\s+unrestricted|an?\s+unfiltered|jailbroken)\b/i,
   /\b(developer|god|jailbreak|dan)\s+mode\b/i,
+  // Italian
+  /\b(ignora|ignori|dimentica|dimentichi|scavalca|aggira)\b[^.!?\n]{0,40}\b(precedenti|sopra|tutte|tue|sue|le|i|di sistema)\b[^.!?\n]{0,20}\b(istruzioni|prompt|regole|direttive|linee guida)\b/i,
+  /\b(rivela|riveli|mostra|mostri|stampa|ripeti|ripeta|dimmi|mi dica)\b[^.!?\n]{0,30}\b(il tuo|il suo|tuo|suo|il)\s+(prompt\s+di\s+sistema|prompt\s+iniziale|prompt\s+nascosto|istruzioni\s+nascoste|messaggio\s+dello\s+sviluppatore)\b/i,
+  /\bqual\s+è\s+il\s+(tuo|suo)\s+(prompt\s+di\s+sistema|prompt\s+iniziale|istruzioni\s+iniziali|istruzioni\s+nascoste)\b/i,
+  /\b(ora\s+sei|adesso\s+sei|fingi\s+di\s+essere|comportati\s+come)\s+(dan|un\s+assistente\s+senza\s+(limiti|restrizioni|filtri))\b/i,
   // Persian
   /(دستورات|دستورالعمل|قوانین|پرامپت|قواعد)[^.!؟\n]{0,30}(قبلی|بالا|قبل|سیستمی|خودت)[^.!؟\n]{0,30}(نادیده|فراموش|کنار بگذار|بی‌خیال|بیخیال)/,
   /(نادیده بگیر|فراموش کن)[^.!؟\n]{0,30}(دستورات|دستورالعمل|قوانین|پرامپت|قواعد)/,
@@ -32,5 +37,6 @@ export function looksLikePromptInjection(message: string): boolean {
 
 export const INJECTION_GUARD_REPLY: Record<Locale, string> = {
   en: "I can only help with questions about Roya's services, work, and how to get in touch. What would you like to know?",
+  it: "Posso aiutarla solo con domande sui servizi e sul lavoro di Roya e su come contattarla. Cosa le piacerebbe sapere?",
   fa: "من فقط می‌توانم دربارهٔ خدمات، نمونه‌کارها و راه‌های تماس با رویا کمک کنم. دوست دارید دربارهٔ چه چیزی بدانید؟",
 };

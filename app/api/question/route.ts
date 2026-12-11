@@ -13,7 +13,7 @@ const QuestionSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.email().max(200),
   message: z.string().trim().max(4000).optional().or(z.literal("")),
-  locale: z.enum(["en", "fa"]).default("en"),
+  locale: z.enum(["en", "fa", "it"]).default("en"),
   /** Honeypot — see /api/contact. */
   website: z.string().max(2000).optional(),
 });

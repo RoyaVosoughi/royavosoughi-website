@@ -1,6 +1,6 @@
 export type Channel = "web" | "telegram" | "widget";
 export type ChatRole = "user" | "assistant" | "tool";
-export type Locale = "en" | "fa";
+export type Locale = "en" | "fa" | "it";
 
 export interface ChatMessage {
   role: ChatRole;

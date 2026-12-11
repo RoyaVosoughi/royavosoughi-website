@@ -154,7 +154,7 @@ export async function deletePost(id: string): Promise<void> {
 /** Persian (Jalaali) calendar for fa, day-month-year for en. */
 export function formatPostDate(iso: string | null, locale: string): string {
   if (!iso) return "";
-  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR-u-ca-persian" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+  return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR-u-ca-persian" : locale === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 }
 
 /** Rough reading time — ~200 words/min for English, similar for Persian. */

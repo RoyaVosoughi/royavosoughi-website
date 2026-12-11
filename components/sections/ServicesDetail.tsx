@@ -81,7 +81,7 @@ export async function ServicesDetail() {
                         kind: "listen",
                         src: "/services/voice-demo.mp4",
                         poster: "/services/voice-demo-poster.jpg",
-                        captions: `/services/voice-demo.${locale === "fa" ? "fa" : "en"}.vtt`,
+                        captions: `/services/voice-demo.${locale === "fa" ? "fa" : locale === "it" ? "it" : "en"}.vtt`,
                       }
                     : undefined,
               };

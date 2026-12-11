@@ -14,7 +14,7 @@ import type { Locale } from "./types";
 
 const TELEGRAM_API_BASE = "https://api.telegram.org";
 
-const REASON_LABEL: Record<string, Record<Locale, string>> = {
+const REASON_LABEL: Record<string, Record<"en" | "fa", string>> = {
   out_of_scope: { en: "outside what the bot can help with", fa: "خارج از حوزه‌ی کمک ربات" },
   user_requested: { en: "visitor asked for a human", fa: "بازدیدکننده درخواست صحبت با انسان کرد" },
   other: { en: "other", fa: "سایر" },
@@ -29,7 +29,7 @@ export async function notifyAdminOfHandoff(reason: string, note: string | undefi
     ]);
     if (!botToken || !chatId) return;
 
-    const reasonLabel = REASON_LABEL[reason]?.[locale] ?? reason;
+    const reasonLabel = REASON_LABEL[reason]?.[locale === "fa" ? "fa" : "en"] ?? reason;
     const text =
       locale === "fa"
         ? `🔔 یک بازدیدکننده درخواست صحبت با انسان دارد.\nدلیل: ${reasonLabel}${note ? `\nیادداشت: ${note}` : ""}\n\nبرای پاسخ به پنل ادمین → صندوق ورودی مراجعه کنید.`

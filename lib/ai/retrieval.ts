@@ -55,7 +55,9 @@ export async function retrieveContext(
 
   const { data, error } = await supabase.rpc("match_chunks", {
     query_embedding: embedding,
-    match_locale: locale,
+    // There is no separate Italian knowledge base: the English documents are
+    // the source of truth and the model answers in the visitor's language.
+    match_locale: locale === "it" ? "en" : locale,
     match_count: fetchCount,
   });
 

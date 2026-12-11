@@ -17,7 +17,7 @@ export async function generateMetadata({
     description: t("metaDescription"),
     alternates: {
       canonical: `/${locale}/checklist`,
-      languages: { en: "/en/checklist", fa: "/fa/checklist", "x-default": "/en/checklist" },
+      languages: { en: "/en/checklist", fa: "/fa/checklist", it: "/it/checklist", "x-default": "/en/checklist" },
     },
   };
 }

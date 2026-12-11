@@ -45,7 +45,10 @@ const TelegramUpdateSchema = z.object({
 });
 
 function detectLocale(languageCode: string | undefined): Locale {
-  return languageCode?.toLowerCase().startsWith("fa") ? "fa" : "en";
+  const code = languageCode?.toLowerCase() ?? "";
+  if (code.startsWith("fa")) return "fa";
+  if (code.startsWith("it")) return "it";
+  return "en";
 }
 
 /** The language picked on /start (stored on the conversation) wins; language_code is only a first guess for a chat we haven't seen yet. */
@@ -55,40 +58,47 @@ async function resolveLocale(chatId: number, languageCode: string | undefined): 
 }
 
 // Shown before we know the visitor's language, so it's bilingual.
-const CHOOSE_LANGUAGE = "Please choose your language:\nلطفا زبان خود را انتخاب کنید:";
+const CHOOSE_LANGUAGE = "Please choose your language:\nScelga la lingua:\nلطفا زبان خود را انتخاب کنید:";
 
 const LANGUAGE_BUTTONS: InlineButton[] = [
   { text: "English", callbackData: "lang:en" },
+  { text: "Italiano", callbackData: "lang:it" },
   { text: "فارسی", callbackData: "lang:fa" },
 ];
 
 const FALLBACK: Record<Locale, string> = {
   en: "Sorry, something went wrong on my end. Please try again in a moment.",
+  it: "Mi dispiace, qualcosa è andato storto da parte mia. Riprovi tra un attimo.",
   fa: "متاسفم، یک مشکلی پیش آمد. لطفا کمی بعد دوباره امتحان کنید.",
 };
 
 const RATE_LIMITED: Record<Locale, string> = {
   en: "You've sent a lot of messages in a short time — please wait a few minutes and try again.",
+  it: "Ha inviato molti messaggi in poco tempo: attenda qualche minuto e riprovi.",
   fa: "در مدت کوتاهی پیام‌های زیادی فرستادید — لطفا چند دقیقه صبر کنید و دوباره امتحان کنید.",
 };
 
 const WELCOME: Record<Locale, string> = {
   en: "Hi! I'm Nura, Roya's AI assistant — ask me anything about her work, services, or how to get in touch.",
+  it: "Buongiorno! Sono Nura, l'assistente IA di Roya: mi chieda pure del suo lavoro, dei suoi servizi o di come contattarla.",
   fa: "سلام! من نورا هستم، دستیار هوشمند رویا — هر سوالی درباره کار، خدمات یا راه ارتباط با او دارید بپرسید.",
 };
 
 const HELP: Record<Locale, string> = {
-  en: "Just type your question and I'll answer using what I know about Roya's work. Commands: /start to begin again, /language to switch between English and Persian, /reset to clear our conversation history and start fresh, /website to open Roya's website.",
-  fa: "کافیست سوالتان را تایپ کنید تا با اطلاعاتی که از کار رویا دارم پاسخ دهم. دستورها: /start برای شروع دوباره، /language برای تغییر زبان بین فارسی و انگلیسی، /reset برای پاک‌کردن تاریخچه گفتگو و شروع تازه، /website برای رفتن به وب‌سایت رویا.",
+  en: "Just type your question and I'll answer using what I know about Roya's work. Commands: /start to begin again, /language to switch between English, Italian and Persian, /reset to clear our conversation history and start fresh, /website to open Roya's website.",
+  it: "Scriva semplicemente la sua domanda e risponderò in base a ciò che so del lavoro di Roya. Comandi: /start per ricominciare, /language per cambiare lingua tra italiano, inglese e persiano, /reset per cancellare la cronologia della conversazione e ripartire da zero, /website per aprire il sito di Roya.",
+  fa: "کافیست سوالتان را تایپ کنید تا با اطلاعاتی که از کار رویا دارم پاسخ دهم. دستورها: /start برای شروع دوباره، /language برای تغییر زبان بین فارسی، انگلیسی و ایتالیایی، /reset برای پاک‌کردن تاریخچه گفتگو و شروع تازه، /website برای رفتن به وب‌سایت رویا.",
 };
 
 const RESET_DONE: Record<Locale, string> = {
   en: "Done — I've cleared our conversation history. What would you like to know?",
+  it: "Fatto: ho cancellato la cronologia della nostra conversazione. Cosa le piacerebbe sapere?",
   fa: "انجام شد — تاریخچه گفتگویمان پاک شد. چه چیزی می‌خواهید بدانید؟",
 };
 
 const DEFAULT_QUICK_REPLIES: Record<Locale, string[]> = {
   en: ["Services", "Book a call", "Talk to a human"],
+  it: ["Servizi", "Prenotare una consulenza", "Parlare con una persona"],
   fa: ["خدمات", "رزرو مشاوره", "صحبت با انسان"],
 };
 
@@ -100,11 +110,13 @@ async function getQuickReplies(locale: Locale): Promise<string[]> {
 
 const WEBSITE: Record<Locale, string> = {
   en: "Here's Roya's website: her services, projects and how to get in touch.",
+  it: "Ecco il sito di Roya: i suoi servizi, i suoi progetti e come contattarla.",
   fa: "این وب‌سایت رویاست: خدمات، پروژه‌ها و راه‌های ارتباط با او.",
 };
 
 const WEBSITE_LABEL: Record<Locale, string> = {
   en: "Visit website",
+  it: "Visiti il sito",
   fa: "مشاهده‌ی وب‌سایت",
 };
 
@@ -209,7 +221,7 @@ export async function POST(request: Request) {
 
   if (callbackQuery?.message) {
     const chatId = callbackQuery.message.chat.id;
-    const languageMatch = callbackQuery.data?.match(/^lang:(en|fa)$/);
+    const languageMatch = callbackQuery.data?.match(/^lang:(en|fa|it)$/);
     const match = callbackQuery.data?.match(/^qr:(\d+)$/);
 
     await answerTelegramCallbackQuery(callbackQuery.id);

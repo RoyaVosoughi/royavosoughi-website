@@ -26,14 +26,16 @@ export function isBrainConfigured(): boolean {
   return (isOpenRouterConfigured() || isGeminiConfigured()) && isSupabaseServiceConfigured();
 }
 
-const FALLBACK_REPLY: Record<"en" | "fa", string> = {
+const FALLBACK_REPLY: Record<Locale, string> = {
   en: "Sorry, I couldn't put together a reply just now. Please try again in a moment.",
+  it: "Mi dispiace, non sono riuscita a preparare una risposta in questo momento. Riprovi tra un attimo.",
   fa: "متاسفم، الان نتوانستم پاسخ بدهم. لطفاً کمی بعد دوباره امتحان کنید.",
 };
 
 /** Shown when every model failed or timed out before saying anything — usually the provider is overloaded, so give the visitor a way to reach Roya that doesn't depend on it. */
-const BUSY_REPLY: Record<"en" | "fa", string> = {
+const BUSY_REPLY: Record<Locale, string> = {
   en: `Sorry, I'm getting more requests than I can answer right now. Please try again in a minute, or email Roya directly at ${site.email}.`,
+  it: `Mi dispiace, in questo momento ricevo più richieste di quante riesca a gestire. Riprovi tra un minuto, oppure scriva direttamente a Roya all'indirizzo ${site.email}.`,
   fa: `متأسفم، الان درخواست‌ها بیشتر از توان پاسخ‌گویی من است. لطفاً یک دقیقه‌ی دیگر دوباره امتحان کنید، یا مستقیماً به رویا ایمیل بزنید: ${site.email}`,
 };
 

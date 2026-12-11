@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t("metaDescription"),
     alternates: {
       canonical: `/${locale}/blog`,
-      languages: { en: "/en/blog", fa: "/fa/blog", "x-default": "/en/blog" },
+      languages: { en: "/en/blog", fa: "/fa/blog", it: "/it/blog", "x-default": "/en/blog" },
     },
   };
 }
@@ -25,7 +25,10 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("blog");
-  const posts = await listPublishedPosts(locale as BlogLocale);
+  // There are no Italian articles: Italian visitors see the English ones,
+  // linked to their English pages and labelled as such.
+  const postLocale = (locale === "it" ? "en" : locale) as BlogLocale;
+  const posts = await listPublishedPosts(postLocale);
 
   return (
     <Section tone="light" className="pt-14 md:pt-20">
@@ -33,6 +36,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         <p className="label-eyebrow text-cobalt">{t("eyebrow")}</p>
         <h1 className="text-section mt-4 text-ink">{t("title")}</h1>
         <p className="mt-6 text-xl text-ink/80">{t("intro")}</p>
+        {locale === "it" && posts.length > 0 ? <p className="mt-3 text-sm text-ink/60">{t("englishOnly")}</p> : null}
       </div>
 
       {posts.length === 0 ? (
@@ -46,6 +50,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
             <li key={post.id}>
               <Link
                 href={`/blog/${post.slug}`}
+                locale={postLocale}
                 className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-paper p-8 transition-all duration-200 hover:border-cobalt/40 hover:shadow-[0_12px_32px_-12px_rgba(30,30,30,0.25)]"
               >
                 <p className="text-sm text-ink/60">

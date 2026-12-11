@@ -15,7 +15,7 @@ export async function generateMetadata({
     description: t("metaDescription"),
     alternates: {
       canonical: `/${locale}/contact`,
-      languages: { en: "/en/contact", fa: "/fa/contact", "x-default": "/en/contact" },
+      languages: { en: "/en/contact", fa: "/fa/contact", it: "/it/contact", "x-default": "/en/contact" },
     },
   };
 }

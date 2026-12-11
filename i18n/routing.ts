@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  locales: ["en", "fa"],
+  locales: ["en", "fa", "it"],
   defaultLocale: "en",
   // Always prefix, so /en and /fa are both explicit and hreflang stays honest.
   localePrefix: "always",
@@ -9,7 +9,7 @@ export const routing = defineRouting({
 
 export type Locale = (typeof routing.locales)[number];
 
-/** Farsi is the only RTL locale we ship. */
+/** Farsi is the only RTL locale we ship (English and Italian are LTR). */
 export function getDirection(locale: string): "ltr" | "rtl" {
   return locale === "fa" ? "rtl" : "ltr";
 }
