@@ -37,6 +37,8 @@ export interface ToolContext {
   channel: Channel;
   externalUserId: string;
   locale: Locale;
+  /** Tools already run for this message (the context lives for one turn). */
+  used?: Set<string>;
 }
 
 export async function dispatchTool(
@@ -44,6 +46,11 @@ export async function dispatchTool(
   args: unknown,
   ctx: ToolContext,
 ): Promise<Record<string, unknown>> {
+  // One run of each tool per message: a single message must not create many rows or alerts.
+  ctx.used ??= new Set();
+  if (ctx.used.has(name)) return { error: "already_called" };
+  ctx.used.add(name);
+
   switch (name) {
     case "capture_lead":
       return executeCaptureLead(args, ctx);

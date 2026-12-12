@@ -29,7 +29,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   if (status === "ready" && !(body.data.subject ?? email.subject)) status = "pending";
 
   try {
-    await updateCampaignEmail(emailId, { subject: body.data.subject, bodyText: body.data.bodyText, status });
+    await updateCampaignEmail(emailId, { subject: body.data.subject, bodyText: body.data.bodyText, status }, { unsentOnly: true });
     await audit("campaign.email_update", email.toEmail);
     return NextResponse.json({ ok: true });
   } catch (err) {

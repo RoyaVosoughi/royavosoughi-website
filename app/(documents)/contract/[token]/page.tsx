@@ -11,7 +11,7 @@ export const maxDuration = 60;
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   if (!isSupabaseServiceConfigured()) return {};
   const contract = await getContractByToken((await params).token).catch(() => null);
-  return contract ? { title: `${contract.contractNo} · ${contract.title} · Roya Vosoughi` } : {};
+  return contract && contract.status !== "draft" ? { title: `${contract.contractNo} · ${contract.title} · Roya Vosoughi` } : {};
 }
 
 export default async function PublicContractPage({ params }: { params: Promise<{ token: string }> }) {

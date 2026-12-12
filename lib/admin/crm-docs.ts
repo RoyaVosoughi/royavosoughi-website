@@ -805,6 +805,8 @@ export async function createCampaign(
 export async function updateCampaignEmail(
   id: string,
   patch: { subject?: string | null; bodyText?: string | null; status?: CampaignEmailStatus; error?: string | null; sentAt?: string | null },
+  /** For draft edits: leave the row alone if it has been sent since it was read. */
+  options?: { unsentOnly?: boolean },
 ): Promise<void> {
   const supabase = requireClient();
   const dbPatch: Record<string, unknown> = {};
@@ -813,7 +815,9 @@ export async function updateCampaignEmail(
   if (patch.status !== undefined) dbPatch.status = patch.status;
   if (patch.error !== undefined) dbPatch.error = patch.error;
   if (patch.sentAt !== undefined) dbPatch.sent_at = patch.sentAt;
-  const { error } = await supabase.from("campaign_emails").update(dbPatch).eq("id", id);
+  let query = supabase.from("campaign_emails").update(dbPatch).eq("id", id);
+  if (options?.unsentOnly) query = query.neq("status", "sent");
+  const { error } = await query;
   if (error) throw error;
 }
 

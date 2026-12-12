@@ -4,7 +4,9 @@ import { requireRole } from "@/lib/admin/auth";
 import { getLeads } from "@/lib/admin/queries";
 
 function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
+  // A leading = + - @ would be run as a formula when the file is opened in a spreadsheet.
+  if (/^[=+\-@\t\r]/.test(value)) value = `'${value}`;
+  if (/[",\n\r]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
   return value;
 }
 

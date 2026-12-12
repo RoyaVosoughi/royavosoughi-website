@@ -29,7 +29,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
   }
 
   try {
-    await updateCampaignEmail(emailId, { subject: result.value.subject, bodyText: result.value.body, status: "ready", error: null });
+    await updateCampaignEmail(emailId, { subject: result.value.subject, bodyText: result.value.body, status: "ready", error: null }, { unsentOnly: true });
     await audit("campaign.email_generate", email.toEmail);
     return NextResponse.json({ ok: true, subject: result.value.subject, bodyText: result.value.body });
   } catch (err) {

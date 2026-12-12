@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
+import { looksLikePromptInjection } from "./injection-guard";
 import { summarizeMessages } from "./summarize";
 import type { Channel, ChatMessage, ChatRole, Locale } from "./types";
 
@@ -296,6 +297,8 @@ export async function updateConversationSummary(
   if (error) throw error;
 }
 
+const MAX_SUMMARIZE_MESSAGES = 60;
+
 /**
  * Feeds the model a bounded amount of context regardless of how long a
  * conversation runs: below `summarizeAfterMessages`, the full history goes in
@@ -308,7 +311,10 @@ export async function getConversationContext(
   conversation: Conversation,
   summarizeAfterMessages: number = DEFAULT_SUMMARIZE_AFTER_MESSAGES,
 ): Promise<{ recent: ChatMessage[]; summary: string | null }> {
-  const all = await getAllHistory(conversation.id, conversation.contextResetAt);
+  // A message the injection guard refused must not reach the model later through history.
+  const all = (await getAllHistory(conversation.id, conversation.contextResetAt)).filter(
+    (m) => m.role !== "user" || !looksLikePromptInjection(m.content),
+  );
 
   if (all.length <= summarizeAfterMessages) {
     return { recent: all, summary: null };
@@ -321,12 +327,18 @@ export async function getConversationContext(
     return { recent, summary: conversation.summary };
   }
 
-  const summary = await summarizeMessages(older, conversation.summary);
+  // Only what the summary doesn't cover yet, so a long chat doesn't get dearer every turn.
+  const unsummarized = older.slice(conversation.summary ? conversation.summaryUpToCount : 0).slice(-MAX_SUMMARIZE_MESSAGES);
+  const summary = await summarizeMessages(unsummarized, conversation.summary);
   if (summary) await updateConversationSummary(conversation.id, summary, older.length);
   return { recent, summary: summary || conversation.summary };
 }
 
-export async function getLongTermFacts(email: string): Promise<string[]> {
+/**
+ * Scoped to one conversation on purpose: the email is only what the visitor
+ * typed, so facts saved by someone else under it must not be shown here.
+ */
+export async function getLongTermFacts(email: string, conversationId: string): Promise<string[]> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) return [];
 
@@ -334,6 +346,7 @@ export async function getLongTermFacts(email: string): Promise<string[]> {
     .from("memory_facts")
     .select("fact")
     .eq("email", email)
+    .eq("source_session_id", conversationId)
     .order("created_at", { ascending: true });
 
   if (error) throw error;

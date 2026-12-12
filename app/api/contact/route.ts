@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { allowPublicRequest } from "@/lib/public-rate-limit";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { getSupabaseAdminClient, isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 import { sendContactNotification } from "@/lib/resend";
 import { contactSelects as options } from "@/lib/contact-options";
 
@@ -58,11 +58,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseServiceConfigured()) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  const supabase = getSupabaseClient()!;
+  const supabase = getSupabaseAdminClient()!;
   const { error } = await supabase.from("contact_messages").insert({
     name: data.name,
     email: data.email,

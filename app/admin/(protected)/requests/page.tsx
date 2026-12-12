@@ -1,3 +1,4 @@
+import { mailtoHref } from "@/lib/mailto";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
@@ -36,7 +37,7 @@ function buildColumns(
     {
       header: t("columnEmail"),
       cell: (row) => (
-        <a className="text-cobalt hover:underline" href={`mailto:${row.email}`} dir="ltr">
+        <a className="text-cobalt hover:underline" href={mailtoHref(row.email)} dir="ltr">
           {row.email}
         </a>
       ),

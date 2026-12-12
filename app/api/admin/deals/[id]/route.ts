@@ -8,7 +8,7 @@ const PatchSchema = z.object({
   pipelineStageId: z.string().uuid().optional(),
   title: z.string().trim().min(1).max(200).optional(),
   amountCents: z.number().int().min(0).optional(),
-  currency: z.string().trim().length(3).optional(),
+  currency: z.string().trim().regex(/^[A-Za-z]{3}$/).optional(),
   expectedCloseDate: z.string().nullable().optional(),
 });
 

@@ -1,3 +1,4 @@
+import { mailtoHref } from "@/lib/mailto";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { LeadAiScore } from "@/components/admin/LeadAiScore";
@@ -17,7 +18,7 @@ function buildColumns(
 ): Column<Lead>[] {
   return [
     { header: t("columnName"), cell: (row) => row.name },
-    { header: t("columnEmail"), cell: (row) => <a className="text-cobalt hover:underline" href={`mailto:${row.email}`}>{row.email}</a> },
+    { header: t("columnEmail"), cell: (row) => <a className="text-cobalt hover:underline" href={mailtoHref(row.email)}>{row.email}</a> },
     { header: t("columnInterest"), cell: (row) => row.interest ?? "—" },
     { header: t("columnSource"), cell: (row) => row.source ?? "—" },
     { header: t("columnStatus"), cell: (row) => <LeadStatusSelect id={row.id} status={row.status} /> },

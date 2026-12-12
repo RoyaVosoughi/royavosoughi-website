@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { allowPublicRequest } from "@/lib/public-rate-limit";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { getSupabaseAdminClient, isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 import { sendServiceRequestNotification } from "@/lib/resend";
 import { serviceKeys } from "@/lib/service-options";
 import { notifyOwnerOnTelegram } from "@/lib/telegram";
@@ -47,12 +47,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
-  if (!isSupabaseConfigured()) {
+  if (!isSupabaseServiceConfigured()) {
     return NextResponse.json({ error: "not_configured" }, { status: 503 });
   }
 
-  // Anon key: RLS on service_requests allows INSERT and nothing else.
-  const supabase = getSupabaseClient()!;
+  const supabase = getSupabaseAdminClient()!;
   const { error } = await supabase.from("service_requests").insert(data);
 
   if (error) {

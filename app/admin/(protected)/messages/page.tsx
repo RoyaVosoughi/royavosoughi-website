@@ -1,3 +1,4 @@
+import { mailtoHref } from "@/lib/mailto";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
 import { requireAdminPage } from "@/lib/admin/page-auth";
@@ -53,7 +54,7 @@ export default async function AdminMessagesPage() {
                   </div>
                 </div>
 
-                <a className="mt-1 inline-block text-sm text-cobalt hover:underline" href={`mailto:${row.email}`} dir="ltr">
+                <a className="mt-1 inline-block text-sm text-cobalt hover:underline" href={mailtoHref(row.email)} dir="ltr">
                   {row.email}
                 </a>
 

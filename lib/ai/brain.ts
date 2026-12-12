@@ -134,7 +134,7 @@ export async function prepareBrainTurn(input: BrainTurnInput): Promise<PrepareTu
   const [context, { recent, summary }, facts, promptOverride] = await Promise.all([
     contextPromise,
     getConversationContext(conversation),
-    conversation.leadEmail ? getLongTermFacts(conversation.leadEmail) : Promise.resolve([]),
+    conversation.leadEmail ? getLongTermFacts(conversation.leadEmail, conversation.id) : Promise.resolve([]),
     promptPromise,
   ]);
 

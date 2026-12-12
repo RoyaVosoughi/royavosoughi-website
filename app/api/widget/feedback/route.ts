@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { submitFeedback } from "@/lib/ai/feedback";
 import { getWidgetConfig, isOriginAllowed, widgetCorsHeaders } from "@/lib/ai/widget-config";
+import { allowPublicRequest } from "@/lib/public-rate-limit";
 
 /** Same origin-restriction story as app/api/widget/chat/route.ts. */
 export async function OPTIONS(request: Request) {
@@ -31,6 +32,10 @@ export async function POST(request: Request) {
   const corsHeaders = widgetCorsHeaders(origin, allowedDomains);
   const corsJson = (body: unknown, init?: ResponseInit) =>
     NextResponse.json(body, { ...init, headers: { ...corsHeaders, ...init?.headers } });
+
+  if (!(await allowPublicRequest(request, "feedback", 30, 10))) {
+    return corsJson({ error: "rate_limited" }, { status: 429 });
+  }
 
   let body: unknown;
   try {

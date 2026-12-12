@@ -23,10 +23,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     title: contract.title,
     daysWaiting: daysSince(contract.sentAt),
     viewed: contract.status === "viewed",
-    url: `${requestOrigin(request)}/contract/${contract.shareToken}`,
+    // Placeholder: the real link opens the contract, so it stays on the server.
+    url: "[LINK]",
   });
   if (!result.ok) return jsonError(AI_ERROR[result.error].code, AI_ERROR[result.error].status);
 
   await audit("contract.ai_followup", contract.contractNo);
-  return NextResponse.json({ ok: true, message: result.value });
+  const url = `${requestOrigin(request)}/contract/${contract.shareToken}`;
+  const message = result.value.includes("[LINK]") ? result.value.replaceAll("[LINK]", url) : `${result.value}\n\n${url}`;
+  return NextResponse.json({ ok: true, message });
 }

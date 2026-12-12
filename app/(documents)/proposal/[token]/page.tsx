@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
   if (!isSupabaseServiceConfigured()) return {};
   const proposal = await getProposalByToken((await params).token).catch(() => null);
-  return proposal ? { title: `${proposal.proposalNo} · ${proposal.title} · Roya Vosoughi` } : {};
+  return proposal && proposal.status !== "draft" ? { title: `${proposal.proposalNo} · ${proposal.title} · Roya Vosoughi` } : {};
 }
 
 export default async function PublicProposalPage({ params }: { params: Promise<{ token: string }> }) {

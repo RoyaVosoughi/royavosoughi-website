@@ -46,6 +46,15 @@ export async function executeRequestHumanHandoff(
   const supabase = getSupabaseAdminClient();
   if (!supabase) return { error: "not_configured" };
 
+  // Already flagged in the last hour: don't add another row or alert.
+  const { count } = await supabase
+    .from("handoff_requests")
+    .select("id", { count: "exact", head: true })
+    .eq("session_id", ctx.conversationId)
+    .eq("resolved", false)
+    .gte("created_at", new Date(Date.now() - 60 * 60_000).toISOString());
+  if (count) return { ok: true };
+
   const { error } = await supabase.from("handoff_requests").insert({
     reason,
     note: note || null,

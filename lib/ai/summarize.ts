@@ -37,9 +37,9 @@ export async function summarizeMessages(
         { role: "user", content: `${priorBlock}Conversation to summarize:\n${formatTranscript(messages)}` },
       ],
     });
-    return (response.choices[0]?.message?.content ?? "").trim() || previousSummary || "";
+    return (response.choices[0]?.message?.content ?? "").trim();
   } catch (err) {
     console.error("[summarize] failed, keeping prior summary:", err);
-    return previousSummary ?? "";
+    return "";
   }
 }

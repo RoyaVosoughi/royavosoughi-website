@@ -23,19 +23,11 @@ create index if not exists contact_messages_created_at_idx
 
 alter table public.contact_messages enable row level security;
 
--- The website may WRITE a message...
+-- No policies: service role only. The forms write through the API routes, which
+-- validate and rate-limit, so the public anon key can do nothing here.
 drop policy if exists "anon can insert contact messages"
   on public.contact_messages;
-create policy "anon can insert contact messages"
-  on public.contact_messages
-  for insert
-  to anon
-  with check (true);
-
--- ...and that is all. There is deliberately NO select/update/delete policy,
--- so the public anon key cannot read, alter or erase a single message.
--- Read them in the Supabase dashboard (Table Editor), which uses your own
--- authenticated session and bypasses RLS.
+revoke insert on public.contact_messages from anon, authenticated;
 
 -- -----------------------------------------------------------------------------
 -- V1.1: two optional qualifying fields on the contact form (business stage,
@@ -1185,15 +1177,9 @@ create index if not exists service_requests_created_at_idx
 
 alter table public.service_requests enable row level security;
 
+-- No policies: service role only (written by app/api/service-requests).
 drop policy if exists "anon can insert service requests" on public.service_requests;
-create policy "anon can insert service requests"
-  on public.service_requests
-  for insert
-  to anon
-  with check (true);
-
 revoke all on public.service_requests from anon, authenticated;
-grant insert on public.service_requests to anon;
 
 -- =============================================================================
 -- V7 — Blog studio: the multi-agent pipeline behind /admin/blog/studio.
@@ -1304,7 +1290,7 @@ create policy "users update own profile"
   on public.profiles for update to authenticated
   using (id = auth.uid()) with check (id = auth.uid());
 
-revoke all on public.profiles from anon;
+revoke all on public.profiles from anon, authenticated;
 grant select, update (full_name, locale, updated_at) on public.profiles to authenticated;
 
 -- Copy name/locale from the sign-up form into profiles. SECURITY DEFINER with
