@@ -18,7 +18,7 @@ import { brandColors, site } from "@/lib/site";
  */
 
 const FROM = process.env.RESEND_FROM_EMAIL || "Roya Vosoughi <onboarding@resend.dev>";
-const TEAM_TO = process.env.CRM_NOTIFY_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL || site.email;
+const TEAM_TO = (process.env.CRM_NOTIFY_EMAIL || process.env.CONTACT_NOTIFICATION_EMAIL || site.email).toLowerCase();
 
 export function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);

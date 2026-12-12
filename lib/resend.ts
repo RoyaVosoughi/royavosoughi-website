@@ -13,7 +13,7 @@ const apiKey = process.env.RESEND_API_KEY;
  * domain is verified in the Resend dashboard.
  */
 const FROM = process.env.RESEND_FROM_EMAIL || "Roya Vosoughi <onboarding@resend.dev>";
-const NOTIFY_TO = process.env.CONTACT_NOTIFICATION_EMAIL || site.email;
+const NOTIFY_TO = (process.env.CONTACT_NOTIFICATION_EMAIL || site.email).toLowerCase();
 
 export function isResendConfigured(): boolean {
   return Boolean(apiKey);
