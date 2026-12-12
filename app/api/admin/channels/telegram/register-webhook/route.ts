@@ -3,9 +3,20 @@ import { z } from "zod";
 
 import { requireRole } from "@/lib/admin/auth";
 import { writeAuditLog } from "@/lib/admin/queries";
+import { site } from "@/lib/site";
 import { registerTelegramWebhook } from "@/lib/telegram";
 
 const BodySchema = z.object({ baseUrl: z.url() });
+
+/**
+ * Telegram sends every message, plus the webhook secret, to this address — so
+ * it has to be one of this site's own, never whatever the caller asks for.
+ */
+function isOwnOrigin(baseUrl: string): boolean {
+  const hosts = [process.env.VERCEL_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL];
+  const allowed = [new URL(site.url).origin, ...hosts.filter(Boolean).map((host) => `https://${host}`)];
+  return allowed.includes(new URL(baseUrl).origin);
+}
 
 export async function POST(request: Request) {
   const gate = await requireRole("editor");
@@ -23,6 +34,10 @@ export async function POST(request: Request) {
   const parsed = BodySchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "validation_failed" }, { status: 400 });
+  }
+
+  if (!isOwnOrigin(parsed.data.baseUrl)) {
+    return NextResponse.json({ error: "base_url_not_allowed" }, { status: 400 });
   }
 
   try {

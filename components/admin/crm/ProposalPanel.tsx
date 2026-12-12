@@ -119,7 +119,7 @@ export function ProposalPanel({ proposal, comments, canEdit }: { proposal: Propo
       </ul>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {proposal.status !== "draft" ? (
+        {canEdit && proposal.status !== "draft" ? (
           <button type="button" onClick={copyLink} className={secondaryButton}>
             {copied ? tc("linkCopied") : tc("copyLink")}
           </button>

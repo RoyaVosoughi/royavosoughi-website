@@ -5,7 +5,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 /**
  * Brute-force guard for /api/admin/login — reuses the same rate_limit_hits
  * table the chat channels use (see lib/ai/rate-limit.ts), but keyed and
- * thresholded separately: only *failed* attempts count as a hit (a
+ * thresholded separately: only *failed* attempts stay counted (a
  * legitimate admin logging in repeatedly never locks themselves out), and
  * the window is tighter since this guards credential stuffing, not chat abuse.
  */
@@ -34,29 +34,45 @@ async function countHits(supabase: NonNullable<ReturnType<typeof getSupabaseAdmi
   return count ?? 0;
 }
 
-/** Fails open (never locks anyone out) if Supabase isn't configured — the route's own isSupabaseServiceConfigured() gate handles that case before this runs. */
-export async function isLoginLocked(email: string, ip: string | null): Promise<boolean> {
-  const supabase = getSupabaseAdminClient();
-  if (!supabase) return false;
+export type LoginAttempt = { allowed: boolean; hitIds: number[] };
 
-  const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
-
-  const emailAttempts = await countHits(supabase, emailKey(email), since);
-  if (emailAttempts >= MAX_FAILED_ATTEMPTS) return true;
-
-  if (ip) {
-    const ipAttempts = await countHits(supabase, ipKey(ip), since);
-    if (ipAttempts >= MAX_FAILED_ATTEMPTS) return true;
-  }
-
-  return false;
+async function removeHits(supabase: NonNullable<ReturnType<typeof getSupabaseAdminClient>>, ids: number[]) {
+  if (!ids.length) return;
+  const { error } = await supabase.from("rate_limit_hits").delete().in("id", ids);
+  if (error) console.error("[admin login] failed to remove attempt:", error.message);
 }
 
-export async function recordFailedLogin(email: string, ip: string | null): Promise<void> {
+/**
+ * Records the attempt BEFORE the password is checked, then counts it. Counting
+ * first and recording afterwards let parallel guesses all pass the check.
+ * A failed login leaves its rows in place; releaseLoginAttempt removes them on
+ * success. Fails open if Supabase isn't configured — the route's own
+ * isSupabaseServiceConfigured() gate handles that case before this runs.
+ */
+export async function reserveLoginAttempt(email: string, ip: string | null): Promise<LoginAttempt> {
   const supabase = getSupabaseAdminClient();
-  if (!supabase) return;
+  if (!supabase) return { allowed: true, hitIds: [] };
 
-  const hits = [{ hit_key: emailKey(email) }, ...(ip ? [{ hit_key: ipKey(ip) }] : [])];
-  const { error } = await supabase.from("rate_limit_hits").insert(hits);
+  const keys = [emailKey(email), ...(ip ? [ipKey(ip)] : [])];
+  const { data, error } = await supabase
+    .from("rate_limit_hits")
+    .insert(keys.map((hit_key) => ({ hit_key })))
+    .select("id");
   if (error) console.error("[admin login] failed to record attempt:", error.message);
+  const hitIds = (data ?? []).map((row) => row.id as number);
+
+  const since = new Date(Date.now() - WINDOW_MINUTES * 60_000).toISOString();
+  for (const key of keys) {
+    if ((await countHits(supabase, key, since)) > MAX_FAILED_ATTEMPTS) {
+      // A refused attempt isn't a guess, so it must not extend the lockout.
+      await removeHits(supabase, hitIds);
+      return { allowed: false, hitIds: [] };
+    }
+  }
+  return { allowed: true, hitIds };
+}
+
+export async function releaseLoginAttempt(attempt: LoginAttempt): Promise<void> {
+  const supabase = getSupabaseAdminClient();
+  if (supabase) await removeHits(supabase, attempt.hitIds);
 }

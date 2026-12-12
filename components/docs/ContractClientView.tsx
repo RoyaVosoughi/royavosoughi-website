@@ -14,6 +14,8 @@ export interface PublicContract {
   locale: DocLocale;
   title: string;
   contractNo: string;
+  /** updatedAt of what is shown; acceptance is refused if the contract changed since. */
+  version: string;
   clientName: string;
   clientCompany: string | null;
   bodyMd: string;
@@ -89,7 +91,7 @@ export function ContractClientView({ token, contract }: { token: string; contrac
       const response = await fetch(`/api/contract/${token}/accept`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), agreed: true }),
+        body: JSON.stringify({ name: name.trim(), agreed: true, version: contract.version }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {

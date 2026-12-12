@@ -156,6 +156,7 @@ const messages: DeepStringify<typeof messagesEn> = {
       converting: "در حال ساخت قرارداد…",
       openContract: "باز کردن قرارداد ←",
       resendHint: "ویرایش و ارسال دوباره، نسخه‌ی بعدی را صادر می‌کند.",
+      lockedApproved: "پروپوزال تأییدشده قفل است. برای تغییر، آن را لغو و دوباره باز کنید.",
     },
   },
   contracts: {

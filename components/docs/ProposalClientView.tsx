@@ -14,6 +14,8 @@ export interface PublicProposal {
   locale: DocLocale;
   title: string;
   proposalNo: string;
+  /** updatedAt of what is shown; a response is refused if the proposal changed since. */
+  version: string;
   revision: number;
   clientName: string;
   clientCompany: string | null;
@@ -99,8 +101,8 @@ export function ProposalClientView({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(
         action === "approved"
-          ? { action, name, optionId: selected, comment: comment || undefined }
-          : { action, name, comment: comment || undefined },
+          ? { action, name, optionId: selected, comment: comment || undefined, version: proposal.version }
+          : { action, name, comment: comment || undefined, version: proposal.version },
       ),
     });
     const data = await response.json().catch(() => ({}));

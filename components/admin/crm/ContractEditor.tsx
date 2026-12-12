@@ -398,7 +398,7 @@ export function ContractEditor({
               ) : null}
             </ul>
             <div className="mt-4 flex flex-wrap gap-2">
-              {saved.status !== "draft" ? (
+              {canEdit && saved.status !== "draft" ? (
                 <button type="button" onClick={() => copy(clientUrl, "link")} className={secondaryButton}>
                   {copied === "link" ? tc("linkCopied") : tc("copyLink")}
                 </button>

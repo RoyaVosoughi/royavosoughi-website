@@ -202,14 +202,14 @@ export async function createProposal(input: ProposalInput, adminId: string | nul
   return toProposal(row as unknown as ProposalRow);
 }
 
-/** Editing is allowed in every status except converted/canceled — a sent proposal edited and re-sent becomes the next revision. */
+/** Approved, converted and canceled proposals are locked — what the client approved must not change. A sent proposal edited and re-sent becomes the next revision. */
 export async function updateProposal(id: string, input: ProposalInput): Promise<Proposal | null> {
   const supabase = requireClient();
   const { data, error } = await supabase
     .from("proposals")
     .update({ ...proposalInputToRow(input), updated_at: new Date().toISOString() })
     .eq("id", id)
-    .not("status", "in", "(converted,canceled)")
+    .not("status", "in", "(approved,converted,canceled)")
     .select(PROPOSAL_COLUMNS)
     .maybeSingle();
   if (error) throw error;
@@ -277,7 +277,7 @@ export type ProposalResponse = "approved" | "changes_requested" | "declined";
  */
 export async function respondToProposal(
   token: string,
-  response: { action: ProposalResponse; name: string; optionId: string | null; comment: string | null; ip: string | null },
+  response: { action: ProposalResponse; version: string; name: string; optionId: string | null; comment: string | null; ip: string | null },
 ): Promise<Proposal | null> {
   const supabase = requireClient();
   const now = new Date().toISOString();
@@ -292,6 +292,8 @@ export async function respondToProposal(
       updated_at: now,
     })
     .eq("view_token", token)
+    // Only the version the client was shown: an edit since then changes updated_at.
+    .eq("updated_at", response.version)
     .in("status", ["sent", "viewed"])
     .select(PROPOSAL_COLUMNS)
     .maybeSingle();
@@ -549,13 +551,15 @@ export async function recordContractView(contract: Contract): Promise<void> {
 }
 
 /** Phase 1 of acceptance — stamps name, server time and IP. The status filter makes a double submit a no-op (null). */
-export async function acceptContract(token: string, name: string, ip: string | null): Promise<Contract | null> {
+export async function acceptContract(token: string, version: string, name: string, ip: string | null): Promise<Contract | null> {
   const supabase = requireClient();
   const now = new Date().toISOString();
   const { data, error } = await supabase
     .from("contracts")
     .update({ status: "accepted", accepted_at: now, accepted_by_name: name, accepted_ip: ip, updated_at: now })
     .eq("share_token", token)
+    // Only the version the client was shown: an edit since then changes updated_at.
+    .eq("updated_at", version)
     .in("status", ["sent", "viewed"])
     .select(CONTRACT_COLUMNS)
     .maybeSingle();

@@ -40,6 +40,8 @@ export const PUBLIC_LABELS = {
         option_required: "Please choose a package first.",
         validation_failed: "Please fill in your name (and a note when requesting changes).",
         already_responded: "A response was already recorded for this proposal.",
+        changed: "This proposal was updated after you opened it. Please reload the page and read it again.",
+        expired: "This proposal has expired. Please reply to the email for a new one.",
         generic: "Something went wrong. Please try again, or reply to the email.",
       },
     },
@@ -57,6 +59,7 @@ export const PUBLIC_LABELS = {
       canceled: "This contract is no longer active.",
       errors: {
         not_open: "This contract can't be accepted right now — it may already be accepted.",
+        changed: "This contract was updated after you opened it. Please reload the page and read it again.",
         validation_failed: "Please type your full name and tick the box.",
         generic: "Something went wrong. Please try again, or reply to the email.",
       },
@@ -100,6 +103,8 @@ export const PUBLIC_LABELS = {
         option_required: "لطفاً اول یک بسته انتخاب کنید.",
         validation_failed: "لطفاً نام خود را بنویسید (و هنگام درخواست تغییر، توضیح دهید).",
         already_responded: "برای این پروپوزال قبلاً پاسخ ثبت شده است.",
+        changed: "این پروپوزال بعد از باز کردن شما به‌روزرسانی شده است. لطفاً صفحه را دوباره بارگذاری کنید و آن را بخوانید.",
+        expired: "اعتبار این پروپوزال تمام شده است. برای دریافت نسخه‌ی جدید به ایمیل پاسخ دهید.",
         generic: "مشکلی پیش آمد. دوباره امتحان کنید یا به ایمیل پاسخ دهید.",
       },
     },
@@ -117,6 +122,7 @@ export const PUBLIC_LABELS = {
       canceled: "این قرارداد دیگر فعال نیست.",
       errors: {
         not_open: "در حال حاضر امکان تأیید این قرارداد نیست — ممکن است قبلاً تأیید شده باشد.",
+        changed: "این قرارداد بعد از باز کردن شما به‌روزرسانی شده است. لطفاً صفحه را دوباره بارگذاری کنید و آن را بخوانید.",
         validation_failed: "لطفاً نام کامل خود را بنویسید و گزینه‌ی تأیید را تیک بزنید.",
         generic: "مشکلی پیش آمد. دوباره امتحان کنید یا به ایمیل پاسخ دهید.",
       },

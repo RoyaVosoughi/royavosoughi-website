@@ -35,7 +35,7 @@ export default async function AdminProposalPage({ params }: { params: Promise<{ 
       </h1>
       <ProposalEditor
         key={proposal.id}
-        proposal={proposal}
+        proposal={canEdit ? proposal : { ...proposal, viewToken: "" }}
         comments={comments}
         contacts={options.contacts}
         deals={options.deals}

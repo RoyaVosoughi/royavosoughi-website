@@ -30,6 +30,7 @@ export default async function PublicContractPage({ params }: { params: Promise<{
         locale: contract.locale,
         title: contract.title,
         contractNo: contract.contractNo,
+        version: contract.updatedAt,
         clientName: contract.clientName,
         clientCompany: contract.clientCompany,
         bodyMd: contract.bodyMd,

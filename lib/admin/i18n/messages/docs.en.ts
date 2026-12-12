@@ -153,6 +153,7 @@ const messages = {
       converting: "Creating contract…",
       openContract: "Open contract →",
       resendHint: "Edit and send again to issue the next revision.",
+      lockedApproved: "Approved proposals are locked. To change it, cancel it and reopen it.",
     },
   },
   contracts: {

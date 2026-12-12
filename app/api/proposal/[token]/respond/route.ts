@@ -14,10 +14,13 @@ import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
  * "request changes" needs a note. The conditional UPDATE in
  * respondToProposal makes a double submit land exactly once.
  */
+/** version = updatedAt of the proposal as the client saw it. */
+const version = z.string().min(1).max(40);
+
 const BodySchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("approved"), name: z.string().trim().min(2).max(200), optionId: z.string().max(40).nullable(), comment: z.string().trim().max(4000).optional() }),
-  z.object({ action: z.literal("changes_requested"), name: z.string().trim().min(2).max(200), comment: z.string().trim().min(3).max(4000) }),
-  z.object({ action: z.literal("declined"), name: z.string().trim().min(2).max(200), comment: z.string().trim().max(4000).optional() }),
+  z.object({ version, action: z.literal("approved"), name: z.string().trim().min(2).max(200), optionId: z.string().max(40).nullable(), comment: z.string().trim().max(4000).optional() }),
+  z.object({ version, action: z.literal("changes_requested"), name: z.string().trim().min(2).max(200), comment: z.string().trim().min(3).max(4000) }),
+  z.object({ version, action: z.literal("declined"), name: z.string().trim().min(2).max(200), comment: z.string().trim().max(4000).optional() }),
 ]);
 
 export async function POST(request: Request, { params }: { params: Promise<{ token: string }> }) {
@@ -32,6 +35,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
   if (!proposal) return jsonError("not_found", 404);
   if (!PROPOSAL_OPEN_FOR_RESPONSE.includes(proposal.status)) return jsonError("already_responded", 409);
 
+  if (proposal.updatedAt !== body.data.version) return jsonError("changed", 409);
+  // validUntil is a plain date; the proposal stays valid through that day (UTC).
+  if (body.data.action === "approved" && proposal.validUntil && proposal.validUntil < new Date().toISOString().slice(0, 10)) {
+    return jsonError("expired", 409);
+  }
+
   let optionId: string | null = null;
   if (body.data.action === "approved") {
     const requested = body.data.optionId;
@@ -43,6 +52,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
 
   const updated = await respondToProposal(token, {
     action: body.data.action,
+    version: body.data.version,
     name: body.data.name,
     optionId,
     comment: body.data.comment ?? null,

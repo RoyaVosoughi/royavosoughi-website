@@ -36,7 +36,7 @@ export default async function AdminContractPage({ params }: { params: Promise<{ 
       </h1>
       <ContractEditor
         key={contract.id}
-        contract={contract}
+        contract={canEdit ? contract : { ...contract, shareToken: "" }}
         contacts={options.contacts}
         deals={options.deals}
         canEdit={canEdit}

@@ -30,6 +30,7 @@ export default async function PublicProposalPage({ params }: { params: Promise<{
         locale: proposal.locale,
         title: proposal.title,
         proposalNo: proposal.proposalNo,
+        version: proposal.updatedAt,
         revision: proposal.revision,
         clientName: proposal.clientName,
         clientCompany: proposal.clientCompany,

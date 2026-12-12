@@ -153,7 +153,7 @@ export function ProposalEditor({
   }, [proposal]);
 
   const dirty = JSON.stringify(toPayload(form)) !== savedSnapshot.current;
-  const locked = saved?.status === "converted" || saved?.status === "canceled";
+  const locked = saved?.status === "approved" || saved?.status === "converted" || saved?.status === "canceled";
   const editable = canEdit && !locked;
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
@@ -392,6 +392,7 @@ export function ProposalEditor({
           </Notice>
         ) : null}
         {!canEdit ? <Notice>{tc("readOnly")}</Notice> : null}
+        {canEdit && saved?.status === "approved" ? <Notice>{t("lockedApproved")}</Notice> : null}
 
         {saved ? <ProposalPanel proposal={saved} comments={comments} canEdit={canEdit} /> : null}
 

@@ -147,6 +147,9 @@ export async function hashPassword(password: string): Promise<string> {
  *    /admin/team) always works. Once that owner sets a password, this path
  *    stops applying to their row.
  */
+/** Compared against when no account matches, so both cases take the same time. */
+const DUMMY_PASSWORD_HASH = "$2b$12$TZcZ1BkGRTrqe.NoHToGoOKV3xXDsUnPdG75L01Isxq4cr34mBpHC";
+
 export async function verifyAdminCredentials(email: string, password: string): Promise<CurrentAdmin | null> {
   const supabase = getSupabaseAdminClient();
   if (!supabase) return null;
@@ -154,10 +157,14 @@ export async function verifyAdminCredentials(email: string, password: string): P
   const { data } = await supabase
     .from("admin_users")
     .select("id, email, role, password_hash")
-    .ilike("email", email.trim())
+    // ilike for case-insensitivity only: % and _ must not act as wildcards.
+    .ilike("email", email.trim().replace(/[\\%_*]/g, "\\$&"))
     .maybeSingle();
 
-  if (!data) return null;
+  if (!data) {
+    await bcrypt.compare(password, DUMMY_PASSWORD_HASH);
+    return null;
+  }
 
   if (data.password_hash) {
     const valid = await bcrypt.compare(password, data.password_hash);

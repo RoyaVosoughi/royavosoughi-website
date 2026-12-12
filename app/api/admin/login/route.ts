@@ -8,7 +8,7 @@ import {
   isAdminConfigured,
   verifyAdminCredentials,
 } from "@/lib/admin/auth";
-import { isLoginLocked, recordFailedLogin } from "@/lib/admin/login-rate-limit";
+import { releaseLoginAttempt, reserveLoginAttempt } from "@/lib/admin/login-rate-limit";
 import { getClientIp } from "@/lib/http";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -36,15 +36,17 @@ export async function POST(request: Request) {
 
   const ip = getClientIp(request);
 
-  if (await isLoginLocked(parsed.data.email, ip)) {
+  const attempt = await reserveLoginAttempt(parsed.data.email, ip);
+  if (!attempt.allowed) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
   const admin = await verifyAdminCredentials(parsed.data.email, parsed.data.password);
   if (!admin) {
-    await recordFailedLogin(parsed.data.email, ip);
     return NextResponse.json({ error: "invalid_credentials" }, { status: 401 });
   }
+
+  await releaseLoginAttempt(attempt);
 
   const response = NextResponse.json({ ok: true });
   response.cookies.set(ADMIN_SESSION_COOKIE, createSessionToken(admin.id), {
