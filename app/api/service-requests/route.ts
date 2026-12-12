@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { allowPublicRequest } from "@/lib/public-rate-limit";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import { sendServiceRequestNotification } from "@/lib/resend";
 import { serviceKeys } from "@/lib/service-options";
@@ -39,6 +40,11 @@ export async function POST(request: Request) {
   // Bot filled the honeypot. Return 200 so it does not learn anything.
   if (website) {
     return NextResponse.json({ ok: true });
+  }
+
+  // Each accepted message writes a row and notifies the owner, so cap it per visitor.
+  if (!(await allowPublicRequest(request, "service-request", 5, 10))) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
   if (!isSupabaseConfigured()) {
