@@ -5,6 +5,7 @@ import { clientIp, jsonError, parseBody, requestOrigin } from "@/lib/admin/api";
 import { getProposalByToken, logContactNote, respondToProposal } from "@/lib/admin/crm-docs";
 import { sendProposalResponseEmails } from "@/lib/email/crm";
 import { PROPOSAL_OPEN_FOR_RESPONSE } from "@/lib/crm/proposal";
+import { allowPublicRequest } from "@/lib/public-rate-limit";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 /**
@@ -21,6 +22,7 @@ const BodySchema = z.discriminatedUnion("action", [
 
 export async function POST(request: Request, { params }: { params: Promise<{ token: string }> }) {
   if (!isSupabaseServiceConfigured()) return jsonError("not_configured", 503);
+  if (!(await allowPublicRequest(request, "proposal-respond", 10, 10))) return jsonError("rate_limited", 429);
 
   const body = await parseBody(request, BodySchema);
   if ("response" in body) return body.response;

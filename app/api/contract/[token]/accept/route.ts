@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { clientIp, jsonError, parseBody } from "@/lib/admin/api";
 import { acceptContract, logContactNote } from "@/lib/admin/crm-docs";
+import { allowPublicRequest } from "@/lib/public-rate-limit";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 const BodySchema = z.object({
@@ -17,6 +18,7 @@ const BodySchema = z.object({
  */
 export async function POST(request: Request, { params }: { params: Promise<{ token: string }> }) {
   if (!isSupabaseServiceConfigured()) return jsonError("not_configured", 503);
+  if (!(await allowPublicRequest(request, "contract-accept", 10, 10))) return jsonError("rate_limited", 429);
 
   const body = await parseBody(request, BodySchema);
   if ("response" in body) return body.response;

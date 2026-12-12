@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { submitFeedback } from "@/lib/ai/feedback";
+import { allowPublicRequest } from "@/lib/public-rate-limit";
 
 const FeedbackSchema = z.object({
   messageId: z.uuid(),
@@ -10,6 +11,10 @@ const FeedbackSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  if (!(await allowPublicRequest(request, "feedback", 30, 10))) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();
