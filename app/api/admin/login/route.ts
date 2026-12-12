@@ -1,13 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import {
-  ADMIN_SESSION_COOKIE,
-  ADMIN_SESSION_MAX_AGE_SECONDS,
-  createSessionToken,
-  isAdminConfigured,
-  verifyAdminCredentials,
-} from "@/lib/admin/auth";
+import { isAdminConfigured, setSessionCookie, verifyAdminCredentials } from "@/lib/admin/auth";
 import { releaseLoginAttempt, reserveLoginAttempt } from "@/lib/admin/login-rate-limit";
 import { getClientIp } from "@/lib/http";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
@@ -49,14 +43,6 @@ export async function POST(request: Request) {
   await releaseLoginAttempt(attempt);
 
   const response = NextResponse.json({ ok: true });
-  response.cookies.set(ADMIN_SESSION_COOKIE, createSessionToken(admin.id), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    // "/" not "/admin": app/api/admin/* route handlers (settings, handoffs)
-    // need this cookie too, and they don't live under the /admin path prefix.
-    path: "/",
-    maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
-  });
+  setSessionCookie(response, admin.id);
   return response;
 }

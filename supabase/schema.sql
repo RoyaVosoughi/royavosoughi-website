@@ -1337,3 +1337,6 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Sessions issued before this moment are refused. Set on logout and password change.
+alter table public.admin_users add column if not exists sessions_valid_from timestamptz;

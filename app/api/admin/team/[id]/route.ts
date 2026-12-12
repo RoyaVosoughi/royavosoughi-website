@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { requireRole } from "@/lib/admin/auth";
+import { requireRole, setSessionCookie } from "@/lib/admin/auth";
 import { deleteAdminUser, getAdminUsers, resetAdminUserPassword, updateAdminUserRole, writeAuditLog } from "@/lib/admin/queries";
 
 const PatchSchema = z.object({
@@ -51,7 +51,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "storage_failed" }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true });
+  const response = NextResponse.json({ ok: true });
+  // A new password ends that account's sessions; keep the one who changed their own logged in.
+  if (parsed.data.password && id === gate.admin.id) setSessionCookie(response, id);
+  return response;
 }
 
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {

@@ -269,28 +269,52 @@ export function sendContractEmail(c: ContractMailInfo, pdfBase64: string): Promi
   });
 }
 
+/** The stored Markdown as email paragraphs: numbered article headings, no ** marks. */
+function contractParagraphs(bodyMd: string): string[] {
+  let article = 0;
+  return bodyMd
+    .replace(/\r\n/g, "\n")
+    .replace(/^## +(.+)$/gm, (_, title: string) => `\n${++article}. ${title}\n`)
+    .replace(/\*\*/g, "")
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/**
+ * The signed copy is written here from the database, never from a file the
+ * visitor's browser sends, so nobody can have an altered contract emailed out.
+ */
 export async function sendAcceptedContractEmails(
-  c: ContractMailInfo & { acceptedByName: string; acceptedAt: string },
-  pdfBase64: string,
+  c: ContractMailInfo & { acceptedByName: string; acceptedAt: string; acceptedIp: string | null; bodyMd: string },
   adminUrl: string,
 ): Promise<EmailResult> {
   const fa = c.locale === "fa";
-  const attachment = { filename: `${c.contractNo}-signed.pdf`, base64: pdfBase64 };
+  const signedText = [
+    "――――――――――",
+    `${c.contractNo} · ${c.title}`,
+    ...contractParagraphs(c.bodyMd),
+    "――――――――――",
+    fa
+      ? `تأییدشده توسط ${c.acceptedByName}\n${formatDateTimeUtc(c.acceptedAt, "fa")}${c.acceptedIp ? `\nنشانی IP: ${c.acceptedIp}` : ""}`
+      : `Accepted by ${c.acceptedByName}\n${formatDateTimeUtc(c.acceptedAt, "en")}${c.acceptedIp ? `\nIP address: ${c.acceptedIp}` : ""}`,
+  ];
   const client = await send({
     to: c.clientEmail,
     subject: fa ? `نسخه‌ی تأییدشده‌ی قرارداد — ${c.contractNo}` : `Your signed contract — ${c.contractNo}`,
-    attachment,
     content: {
       locale: c.locale,
       heading: fa ? "قرارداد تأیید شد" : "Contract accepted",
       paragraphs: fa
         ? [
-            `${firstName(c.clientName)} عزیز، قرارداد «${c.title}» در ${formatDateTimeUtc(c.acceptedAt, "fa")} توسط ${c.acceptedByName} تأیید شد. نسخه‌ی تأییدشده پیوست است.`,
+            `${firstName(c.clientName)} عزیز، قرارداد «${c.title}» در ${formatDateTimeUtc(c.acceptedAt, "fa")} توسط ${c.acceptedByName} تأیید شد. متن کامل امضاشده در ادامه آمده است و می‌توانید PDF آن را از دکمه‌ی پایین دانلود کنید.`,
             "به‌زودی برای تنظیم جلسه‌ی شروع با شما تماس می‌گیرم.",
+            ...signedText,
           ]
         : [
-            `${firstName(c.clientName)}, "${c.title}" was accepted by ${c.acceptedByName} on ${formatDateTimeUtc(c.acceptedAt, "en")}. The signed copy is attached.`,
+            `${firstName(c.clientName)}, "${c.title}" was accepted by ${c.acceptedByName} on ${formatDateTimeUtc(c.acceptedAt, "en")}. The full signed text is below, and you can download it as a PDF with the button at the end.`,
             "I'll be in touch shortly to schedule our kick-off call.",
+            ...signedText,
           ],
       cta: { label: fa ? "مشاهده‌ی قرارداد" : "View contract", url: c.url },
     },
@@ -298,11 +322,10 @@ export async function sendAcceptedContractEmails(
   await send({
     to: TEAM_TO,
     subject: `[CRM] ${c.contractNo} ACCEPTED by ${c.acceptedByName}`,
-    attachment,
     content: {
       locale: "en",
       heading: `${c.contractNo} accepted`,
-      paragraphs: [`${c.acceptedByName} (${c.clientEmail}) accepted "${c.title}" at ${formatDateTimeUtc(c.acceptedAt, "en")}.`],
+      paragraphs: [`${c.acceptedByName} (${c.clientEmail}) accepted "${c.title}" at ${formatDateTimeUtc(c.acceptedAt, "en")}.`, ...signedText],
       cta: { label: "Open in admin", url: adminUrl },
     },
   });

@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { clientIp, jsonError, parseBody } from "@/lib/admin/api";
-import { acceptContract, getContractByToken, logContactNote } from "@/lib/admin/crm-docs";
+import { clientIp, jsonError, parseBody, requestOrigin } from "@/lib/admin/api";
+import {
+  acceptContract,
+  claimAcceptedCopy,
+  getContractByToken,
+  logContactNote,
+  releaseAcceptedCopy,
+} from "@/lib/admin/crm-docs";
+import { isEmailConfigured, sendAcceptedContractEmails } from "@/lib/email/crm";
 import { allowPublicRequest } from "@/lib/public-rate-limit";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -13,10 +20,11 @@ const BodySchema = z.object({
   version: z.string().min(1).max(40),
 });
 
+export const maxDuration = 60;
+
 /**
- * Acceptance, phase 1 of 2: stamp name + server time + IP. Returns exactly
- * what was stored, so the browser prints the database's timestamp — not its
- * own clock — into the signed PDF it builds for phase 2 (accepted-copy).
+ * Stamps name + server time + IP, then emails the signed copy, built from the
+ * stored contract, to the client and to Roya.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ token: string }> }) {
   if (!isSupabaseServiceConfigured()) return jsonError("not_configured", 503);
@@ -34,8 +42,32 @@ export async function POST(request: Request, { params }: { params: Promise<{ tok
 
   await logContactNote(contract.contactId, contract.dealId, `Contract ${contract.contractNo} accepted online by ${contract.acceptedByName}`);
 
+  // A failed email never undoes the acceptance; the admin panel shows it as not sent.
+  let emailed = false;
+  if (isEmailConfigured() && (await claimAcceptedCopy(token))) {
+    const origin = requestOrigin(request);
+    const result = await sendAcceptedContractEmails(
+      {
+        locale: contract.locale,
+        contractNo: contract.contractNo,
+        title: contract.title,
+        bodyMd: contract.bodyMd,
+        clientName: contract.clientName,
+        clientEmail: contract.clientEmail,
+        url: `${origin}/contract/${token}`,
+        acceptedByName: contract.acceptedByName ?? contract.clientName,
+        acceptedAt: contract.acceptedAt ?? new Date().toISOString(),
+        acceptedIp: contract.acceptedIp,
+      },
+      `${origin}/admin/contracts/${contract.id}`,
+    );
+    emailed = result.ok;
+    if (!result.ok) await releaseAcceptedCopy(contract.id);
+  }
+
   return NextResponse.json({
     ok: true,
+    emailed,
     acceptedAt: contract.acceptedAt,
     acceptedByName: contract.acceptedByName,
     acceptedIp: contract.acceptedIp,

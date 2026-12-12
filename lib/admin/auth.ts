@@ -2,7 +2,9 @@ import "server-only";
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import bcrypt from "bcryptjs";
+import type { NextResponse } from "next/server";
 
 import { getSupabaseAdminClient } from "@/lib/supabase-admin";
 
@@ -96,32 +98,54 @@ export async function hasValidAdminSession(): Promise<boolean> {
   return (await getCurrentAdmin()) !== null;
 }
 
-const adminCache = new Map<string, { value: CurrentAdmin | null; expiresAt: number }>();
-const ADMIN_CACHE_TTL_MS = 30_000;
-
-/** Reads the session cookie, resolves it to the admin_users row (role included). Null if not logged in, or if the referenced row was deleted. */
-export async function getCurrentAdmin(): Promise<CurrentAdmin | null> {
+/**
+ * Reads the session cookie, resolves it to the admin_users row (role included).
+ * Null if not logged in, if the row was deleted, or if the session was issued
+ * before the last logout or password change. React's cache() keeps it to one
+ * query per request; nothing is kept between requests, so a logout applies at once.
+ */
+export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin | null> => {
   const cookieStore = await cookies();
   const session = verifySessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
   if (!session) return null;
-
-  const hit = adminCache.get(session.adminUserId);
-  if (hit && hit.expiresAt > Date.now()) return hit.value;
 
   const supabase = getSupabaseAdminClient();
   if (!supabase) return null;
 
   const { data } = await supabase
     .from("admin_users")
-    .select("id, email, role")
+    .select("id, email, role, sessions_valid_from")
     .eq("id", session.adminUserId)
     .maybeSingle();
+  if (!data) return null;
 
-  const value: CurrentAdmin | null = data
-    ? { id: data.id, email: data.email, role: data.role as AdminRole }
-    : null;
-  adminCache.set(session.adminUserId, { value, expiresAt: Date.now() + ADMIN_CACHE_TTL_MS });
-  return value;
+  const issuedAt = session.expiresAt - SESSION_TTL_MS;
+  if (data.sessions_valid_from && issuedAt < Date.parse(data.sessions_valid_from)) return null;
+
+  return { id: data.id, email: data.email, role: data.role as AdminRole };
+});
+
+/** Ends every session of this admin, on every device. */
+export async function revokeSessions(adminUserId: string): Promise<void> {
+  const supabase = getSupabaseAdminClient();
+  if (!supabase) throw new Error("storage_not_configured");
+  const { error } = await supabase
+    .from("admin_users")
+    .update({ sessions_valid_from: new Date().toISOString() })
+    .eq("id", adminUserId);
+  if (error) throw error;
+}
+
+export function setSessionCookie(response: NextResponse, adminUserId: string): void {
+  response.cookies.set(ADMIN_SESSION_COOKIE, createSessionToken(adminUserId), {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    // "/" not "/admin": app/api/admin/* route handlers (settings, handoffs)
+    // need this cookie too, and they don't live under the /admin path prefix.
+    path: "/",
+    maxAge: ADMIN_SESSION_MAX_AGE_SECONDS,
+  });
 }
 
 /** Route handlers call this instead of hand-checking hasValidAdminSession + role — returns the admin on success, or a ready-to-return 401/403 NextResponse-shaped error on failure. */

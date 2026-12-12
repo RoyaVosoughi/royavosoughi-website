@@ -47,7 +47,7 @@ export function ContractClientView({ token, contract }: { token: string; contrac
   const [emailed, setEmailed] = useState(contract.copySent);
   const [name, setName] = useState("");
   const [agreed, setAgreed] = useState(false);
-  const [phase, setPhase] = useState<null | "accepting" | "finishing" | "pdf">(null);
+  const [phase, setPhase] = useState<null | "accepting" | "pdf">(null);
   const [error, setError] = useState<string | null>(null);
 
   const blocks = useMemo(
@@ -78,15 +78,10 @@ export function ContractClientView({ token, contract }: { token: string; contrac
     }
   }
 
-  /**
-   * Phase 1: the server stamps name + time + IP and returns them.
-   * Phase 2: the signature box is re-rendered with exactly those values,
-   * the signed PDF is built here, and the server emails it (once).
-   */
+  /** The server records name + time + IP, emails the signed copy and returns what it stored. */
   async function accept() {
     setPhase("accepting");
     setError(null);
-    let accepted = false;
     try {
       const response = await fetch(`/api/contract/${token}/accept`, {
         method: "POST",
@@ -100,22 +95,11 @@ export function ContractClientView({ token, contract }: { token: string; contrac
         return;
       }
 
-      accepted = true;
-      setPhase("finishing");
+      setEmailed(Boolean(data.emailed));
       setAcceptance({ name: data.acceptedByName, at: data.acceptedAt, ip: data.acceptedIp });
-      await docRef.current!.relayout();
-      const { base64 } = await docRef.current!.exportPdf();
-      const copy = await fetch(`/api/contract/${token}/accepted-copy`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pdfBase64: base64 }),
-      });
-      const copyData = await copy.json().catch(() => ({}));
-      setEmailed(Boolean(copy.ok && (copyData.emailed || copyData.alreadySent)));
     } catch (err) {
       console.error(err);
-      // After phase 1 the acceptance is already recorded — a failed copy email isn't the client's problem.
-      if (!accepted) setError(P.contract.errors.generic);
+      setError(P.contract.errors.generic);
     } finally {
       setPhase(null);
     }
@@ -139,7 +123,6 @@ export function ContractClientView({ token, contract }: { token: string; contrac
               <p className="mt-2 text-sm text-ink/80">
                 {(emailed ? P.contract.acceptedBody : P.contract.acceptedNoEmail)(acceptance.name, formatDateTimeUtc(acceptance.at, locale))}
               </p>
-              {phase === "finishing" ? <p className="mt-2 text-xs text-ink/55">{P.contract.finishing}</p> : null}
               <button
                 type="button"
                 onClick={download}

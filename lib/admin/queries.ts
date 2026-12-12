@@ -675,7 +675,8 @@ export async function updateAdminUserRole(id: string, role: AdminRole): Promise<
 export async function resetAdminUserPassword(id: string, password: string): Promise<void> {
   const supabase = requireClient();
   const passwordHash = await hashPassword(password);
-  const { error } = await supabase.from("admin_users").update({ password_hash: passwordHash }).eq("id", id);
+  const { error } = await supabase.from("admin_users").update({ password_hash: passwordHash, sessions_valid_from: new Date().toISOString() })
+    .eq("id", id);
   if (error) throw error;
 }
 

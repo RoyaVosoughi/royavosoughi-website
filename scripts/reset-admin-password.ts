@@ -20,7 +20,7 @@ async function main() {
 
   const { data, error } = await supabase
     .from("admin_users")
-    .update({ password_hash: await bcrypt.hash(password, 12) })
+    .update({ password_hash: await bcrypt.hash(password, 12), sessions_valid_from: new Date().toISOString() })
     .ilike("email", email.trim())
     .select("email");
   if (error) throw error;
