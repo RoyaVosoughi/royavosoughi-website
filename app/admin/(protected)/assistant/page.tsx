@@ -1,9 +1,11 @@
 import { AssistantChat } from "@/components/admin/crm/AssistantChat";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 
 export const metadata = { title: "Assistant · Admin" };
 
 export default async function AdminAssistantPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("assistant");
   return (
     <div>

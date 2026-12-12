@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getCampaigns, isMissingTableError, type Campaign } from "@/lib/admin/crm-docs";
 import { canEditCrm } from "@/lib/admin/crm-page";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSegmentKey } from "@/lib/crm/segments";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Campaigns · Admin" };
 
 export default async function AdminCampaignsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("campaigns");
   const tc = await getAdminTranslator("crmDocs");
 

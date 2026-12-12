@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getCompany, getContacts, getDeals } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Company · Admin" };
 
 export default async function AdminCompanyDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("companies");
   const { id } = await params;
 

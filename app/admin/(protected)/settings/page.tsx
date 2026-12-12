@@ -5,6 +5,7 @@ import { ModelConfigForm } from "@/components/admin/ModelConfigForm";
 import { PersonaSettingsForm } from "@/components/admin/PersonaSettingsForm";
 import { WidgetConfigForm } from "@/components/admin/WidgetConfigForm";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getAllChannelGreetings } from "@/lib/ai/channel-greetings";
 import { getEmbeddingConfig } from "@/lib/ai/embedding-config";
 import { getAllModelConfigs } from "@/lib/ai/model-config";
@@ -16,6 +17,7 @@ import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 export const metadata = { title: "Settings · Admin" };
 
 export default async function AdminSettingsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("settings");
 
   if (!isSupabaseServiceConfigured()) {

@@ -5,6 +5,7 @@ import { ContactStatusSelect } from "@/components/admin/ContactStatusSelect";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getContacts, type Contact } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -32,6 +33,7 @@ function buildColumns(t: Awaited<ReturnType<typeof getAdminTranslator<"contacts"
 }
 
 export default async function AdminContactsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("contacts");
 
   if (!isSupabaseServiceConfigured()) {

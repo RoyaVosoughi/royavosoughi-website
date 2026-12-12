@@ -4,12 +4,14 @@ import { TeamManager } from "@/components/admin/TeamManager";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getCurrentAdmin } from "@/lib/admin/auth";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getAdminUsers } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Team & roles · Admin" };
 
 export default async function AdminTeamPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("team");
 
   if (!isSupabaseServiceConfigured()) {

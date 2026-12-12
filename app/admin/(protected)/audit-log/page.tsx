@@ -1,12 +1,14 @@
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getAuditLog, type AuditLogRow } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Audit log · Admin" };
 
 export default async function AdminAuditLogPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("auditLog");
 
   if (!isSupabaseServiceConfigured()) {

@@ -1,5 +1,6 @@
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getContactMessages } from "@/lib/admin/queries";
 import { contactSelects, type ContactSelect } from "@/lib/contact-options";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
@@ -12,6 +13,7 @@ export const metadata = { title: "Form messages · Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminMessagesPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("contactMessages");
 
   if (!isSupabaseServiceConfigured()) {

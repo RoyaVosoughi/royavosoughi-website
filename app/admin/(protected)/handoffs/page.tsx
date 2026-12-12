@@ -4,6 +4,7 @@ import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { ResolveHandoffButton } from "@/components/admin/ResolveHandoffButton";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getHandoffRequests, type HandoffRequest } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -46,6 +47,7 @@ function buildColumns(
 }
 
 export default async function AdminHandoffsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("handoffs");
 
   if (!isSupabaseServiceConfigured()) {

@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { SecurityConfigForm } from "@/components/admin/SecurityConfigForm";
 import { getCurrentAdmin } from "@/lib/admin/auth";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getBudgetConfig, getMonthlySpend } from "@/lib/ai/budget";
 import { getChannelSecret } from "@/lib/ai/channel-secrets";
 import { getSecurityConfig } from "@/lib/ai/security-config";
@@ -20,6 +21,7 @@ interface KeyCheck {
 }
 
 export default async function AdminSecurityPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("security");
 
   if (!isSupabaseServiceConfigured()) {

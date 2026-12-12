@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getCurrentAdmin, roleAtLeast } from "@/lib/admin/auth";
 import { isMissingTableError } from "@/lib/admin/crm-docs";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isWebResearchEnabled } from "@/lib/ai/blog-agents/agents/researcher";
 import { listActiveLessons } from "@/lib/ai/blog-agents/lessons";
 import { PIPELINE_MODEL, WRITER_MODEL } from "@/lib/ai/blog-agents/llm";
@@ -16,6 +17,7 @@ export const metadata = { title: "Blog studio · Admin" };
 export const dynamic = "force-dynamic";
 
 export default async function BlogStudioPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("blogStudio");
   const tb = await getAdminTranslator("blogAdmin");
   const tc = await getAdminTranslator("crmDocs");

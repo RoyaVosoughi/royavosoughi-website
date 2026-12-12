@@ -4,6 +4,7 @@ import { AddCompanyForm } from "@/components/admin/AddCompanyForm";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getCompanies, type Company } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -30,6 +31,7 @@ function buildColumns(t: Awaited<ReturnType<typeof getAdminTranslator<"companies
 }
 
 export default async function AdminCompaniesPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("companies");
 
   if (!isSupabaseServiceConfigured()) {

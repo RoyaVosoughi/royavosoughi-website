@@ -6,6 +6,7 @@ import { LeadStatusSelect } from "@/components/admin/LeadStatusSelect";
 import { LeadSuggestContent } from "@/components/admin/LeadSuggestContent";
 import { ScoreUnscoredLeadsButton } from "@/components/admin/ScoreUnscoredLeadsButton";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getLeads, type Lead } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -39,6 +40,7 @@ function buildColumns(
 }
 
 export default async function AdminLeadsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("leads");
 
   if (!isSupabaseServiceConfigured()) {

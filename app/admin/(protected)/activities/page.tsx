@@ -4,6 +4,7 @@ import { ActivityCompleteButton } from "@/components/admin/ActivityCompleteButto
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getActivitiesWithContact, type ActivityType, type ActivityWithContact } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -38,6 +39,7 @@ export default async function AdminActivitiesPage({
 }: {
   searchParams: Promise<{ type?: string; overdue?: string }>;
 }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("activities");
 
   if (!isSupabaseServiceConfigured()) {

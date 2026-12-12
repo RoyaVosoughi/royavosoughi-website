@@ -4,11 +4,13 @@ import { ContractEditor } from "@/components/admin/crm/ContractEditor";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { canEditCrm, getPickerOptions } from "@/lib/admin/crm-page";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "New contract · Admin" };
 
 export default async function AdminNewContractPage({ searchParams }: { searchParams: Promise<{ contactId?: string; dealId?: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("contracts");
   const tc = await getAdminTranslator("crmDocs");
 

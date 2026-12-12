@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getProposal, getProposalComments } from "@/lib/admin/crm-docs";
 import { canEditCrm, getPickerOptions } from "@/lib/admin/crm-page";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Proposal · Admin" };
 export const maxDuration = 60;
 
 export default async function AdminProposalPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("proposals");
   const tc = await getAdminTranslator("crmDocs");
 

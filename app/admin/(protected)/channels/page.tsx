@@ -2,6 +2,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { TelegramChannelForm } from "@/components/admin/TelegramChannelForm";
 import { WidgetEmbedCode } from "@/components/admin/WidgetEmbedCode";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getChannelSecret, maskSecret } from "@/lib/ai/channel-secrets";
 import { getWidgetConfig } from "@/lib/ai/widget-config";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
@@ -9,6 +10,7 @@ import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 export const metadata = { title: "Channels · Admin" };
 
 export default async function AdminChannelsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("channels");
 
   if (!isSupabaseServiceConfigured()) {

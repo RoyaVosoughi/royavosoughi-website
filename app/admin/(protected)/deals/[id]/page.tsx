@@ -7,12 +7,14 @@ import { DealEditForm } from "@/components/admin/DealEditForm";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { SuggestNextActionButton } from "@/components/admin/SuggestNextActionButton";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getActivities, getContact, getDeal, getPipelineStages } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Deal · Admin" };
 
 export default async function AdminDealDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("deals");
   const { id } = await params;
 

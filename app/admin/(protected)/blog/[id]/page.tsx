@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { BlogEditor } from "@/components/admin/BlogEditor";
 import { getCurrentAdmin, roleAtLeast } from "@/lib/admin/auth";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getPost } from "@/lib/blog";
 
 export const metadata = { title: "Post · Admin" };
 
 export default async function AdminBlogPostPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const { id } = await params;
   const [t, admin, post] = await Promise.all([getAdminTranslator("blogAdmin"), getCurrentAdmin(), getPost(id)]);
   if (!post) notFound();

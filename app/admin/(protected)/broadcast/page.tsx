@@ -1,11 +1,13 @@
 import { BroadcastForm } from "@/components/admin/BroadcastForm";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Broadcast · Admin" };
 
 export default async function AdminBroadcastPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("broadcast");
 
   if (!isSupabaseServiceConfigured()) {

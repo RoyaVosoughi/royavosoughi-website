@@ -3,12 +3,14 @@ import { DocumentUploadForm } from "@/components/admin/DocumentUploadForm";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { RagTestSearch } from "@/components/admin/RagTestSearch";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getDocuments } from "@/lib/ai/documents";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Knowledge base · Admin" };
 
 export default async function AdminKnowledgePage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("knowledge");
 
   if (!isSupabaseServiceConfigured()) {

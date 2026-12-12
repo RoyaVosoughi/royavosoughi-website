@@ -1,12 +1,14 @@
 import { EmptyState } from "@/components/admin/EmptyState";
 import { PlaygroundConsole } from "@/components/admin/PlaygroundConsole";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { MODEL_CATALOG } from "@/lib/ai/model-catalog";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Playground · Admin" };
 
 export default async function AdminPlaygroundPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("playground");
 
   if (!isSupabaseServiceConfigured()) {

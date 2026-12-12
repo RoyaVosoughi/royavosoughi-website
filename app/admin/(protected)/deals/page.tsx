@@ -4,12 +4,14 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { StageManagerToggle } from "@/components/admin/StageManagerToggle";
 import { getCurrentAdmin, roleAtLeast } from "@/lib/admin/auth";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getContacts, getDeals, getPipelineStages } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Deals · Admin" };
 
 export default async function AdminDealsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("deals");
 
   if (!isSupabaseServiceConfigured()) {

@@ -1,6 +1,7 @@
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getServiceRequests, type ServiceRequest } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 import en from "@/messages/en.json";
@@ -48,6 +49,7 @@ function buildColumns(
 }
 
 export default async function AdminServiceRequestsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("serviceRequests");
 
   if (!isSupabaseServiceConfigured()) {

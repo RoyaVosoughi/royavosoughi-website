@@ -3,10 +3,12 @@ import Link from "next/link";
 import { BlogEditor } from "@/components/admin/BlogEditor";
 import { getCurrentAdmin, roleAtLeast } from "@/lib/admin/auth";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 
 export const metadata = { title: "New post · Admin" };
 
 export default async function AdminNewBlogPostPage() {
+  await requireAdminPage();
   const [t, admin] = await Promise.all([getAdminTranslator("blogAdmin"), getCurrentAdmin()]);
   return (
     <div>

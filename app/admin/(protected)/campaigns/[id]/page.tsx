@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getCampaign, getCampaignEmails } from "@/lib/admin/crm-docs";
 import { canEditCrm } from "@/lib/admin/crm-page";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSegmentKey } from "@/lib/crm/segments";
 import { isEmailConfigured } from "@/lib/email/crm";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
@@ -13,6 +14,7 @@ import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 export const metadata = { title: "Campaign · Admin" };
 
 export default async function AdminCampaignPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("campaigns");
   const tc = await getAdminTranslator("crmDocs");
 

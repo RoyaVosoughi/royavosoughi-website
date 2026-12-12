@@ -7,12 +7,14 @@ import { DocumentsCard } from "@/components/admin/crm/DocumentsCard";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { RegenerateSummaryButton } from "@/components/admin/RegenerateSummaryButton";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getActivities, getContact, getContactTimeline, getDeals } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Contact · Admin" };
 
 export default async function AdminContactDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("contacts");
   const { id } = await params;
 

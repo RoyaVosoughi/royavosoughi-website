@@ -8,11 +8,13 @@ import {
   getPipelineValueByStage,
   getRevenueByMonthJalaali,
 } from "@/lib/admin/queries";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Reports · Admin" };
 
 export default async function AdminCrmReportsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("reports");
 
   if (!isSupabaseServiceConfigured()) {

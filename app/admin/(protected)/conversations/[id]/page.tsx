@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { ManualReplyBox } from "@/components/admin/ManualReplyBox";
 import { PauseBotButton } from "@/components/admin/PauseBotButton";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getConversation, getConversationMessages, getSourcesForChunkIds } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -22,6 +23,7 @@ export default async function AdminConversationDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("conversations");
 
   if (!isSupabaseServiceConfigured()) {

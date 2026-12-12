@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getCurrentAdmin, roleAtLeast } from "@/lib/admin/auth";
 import { isMissingTableError } from "@/lib/admin/crm-docs";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getAllPosts, type BlogPost } from "@/lib/blog";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Blog · Admin" };
 
 export default async function AdminBlogPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("blogAdmin");
   const tc = await getAdminTranslator("crmDocs");
   const ts = await getAdminTranslator("blogStudio");

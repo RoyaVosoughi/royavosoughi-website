@@ -2,6 +2,7 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { SpatialOverview, type SpatialChannel } from "@/components/admin/spatial/SpatialOverview";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
 import { getAnalytics } from "@/lib/admin/analytics";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getActivitiesWithContact, getConversationMessages, getConversations, getDashboardStats } from "@/lib/admin/queries";
 import { getModelCatalogEntry } from "@/lib/ai/model-catalog";
 import { getAllModelConfigs } from "@/lib/ai/model-config";
@@ -39,6 +40,7 @@ export default async function AdminOverviewPage({
 }: {
   searchParams: Promise<{ days?: string }>;
 }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("dashboard");
 
   if (!isSupabaseServiceConfigured()) {

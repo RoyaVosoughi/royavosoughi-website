@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/admin/EmptyState";
 import { getContracts, isMissingTableError, type Contract } from "@/lib/admin/crm-docs";
 import { canEditCrm } from "@/lib/admin/crm-page";
 import { getAdminLocale, getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { formatMoney } from "@/lib/crm/format";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
 export const metadata = { title: "Contracts · Admin" };
 
 export default async function AdminContractsPage() {
+  await requireAdminPage();
   const t = await getAdminTranslator("contracts");
   const tc = await getAdminTranslator("crmDocs");
 

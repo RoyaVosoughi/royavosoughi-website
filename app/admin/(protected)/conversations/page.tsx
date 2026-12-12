@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DataTable, type Column } from "@/components/admin/DataTable";
 import { EmptyState } from "@/components/admin/EmptyState";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
+import { requireAdminPage } from "@/lib/admin/page-auth";
 import { getConversations, type ConversationSummary } from "@/lib/admin/queries";
 import { isSupabaseServiceConfigured } from "@/lib/supabase-admin";
 
@@ -73,6 +74,7 @@ export default async function AdminConversationsPage({
 }: {
   searchParams: Promise<{ channel?: string; status?: string; q?: string }>;
 }) {
+  await requireAdminPage();
   const t = await getAdminTranslator("conversations");
 
   if (!isSupabaseServiceConfigured()) {
