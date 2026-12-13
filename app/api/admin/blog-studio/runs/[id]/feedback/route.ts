@@ -4,7 +4,7 @@ import { z } from "zod";
 import { gate, jsonError, parseBody } from "@/lib/admin/api";
 import { writeAuditLog } from "@/lib/admin/queries";
 import { lessonsFromFeedback } from "@/lib/ai/blog-agents/agents/critic";
-import { addLessons, listActiveLessons } from "@/lib/ai/blog-agents/lessons";
+import { addLessons, listStudioLessons } from "@/lib/ai/blog-agents/lessons";
 import { AgentError } from "@/lib/ai/blog-agents/llm";
 import { addRunFeedback, getPostBody, getRun } from "@/lib/ai/blog-agents/store";
 
@@ -35,7 +35,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     await writeAuditLog("blog.feedback", id);
     if (body.data.rating === "up" && !body.data.comment) return NextResponse.json({ ok: true, lessons: [] });
 
-    const existing = await listActiveLessons();
+    const existing = await listStudioLessons();
     const lessons = await lessonsFromFeedback({
       ...body.data,
       title: post.title,

@@ -7,7 +7,7 @@ import { isMissingTableError } from "@/lib/admin/crm-docs";
 import { getAdminTranslator } from "@/lib/admin/i18n/server";
 import { requireAdminPage } from "@/lib/admin/page-auth";
 import { isWebResearchEnabled } from "@/lib/ai/blog-agents/agents/researcher";
-import { listActiveLessons } from "@/lib/ai/blog-agents/lessons";
+import { listStudioLessons } from "@/lib/ai/blog-agents/lessons";
 import { PIPELINE_MODEL, WRITER_MODEL } from "@/lib/ai/blog-agents/llm";
 import { failStaleRuns, listRuns } from "@/lib/ai/blog-agents/store";
 import type { AgentLesson, PipelineRun } from "@/lib/ai/blog-agents/types";
@@ -30,7 +30,7 @@ export default async function BlogStudioPage() {
   let lessons: AgentLesson[];
   try {
     await failStaleRuns();
-    [runs, lessons] = await Promise.all([listRuns(), listActiveLessons()]);
+    [runs, lessons] = await Promise.all([listRuns(), listStudioLessons()]);
   } catch (err) {
     if (isMissingTableError(err)) return <EmptyState title={t("tableMissingTitle")} body={t("tableMissingBody")} />;
     throw err;

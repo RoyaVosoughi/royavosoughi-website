@@ -1228,6 +1228,9 @@ create table if not exists public.blog_agent_lessons (
 
 create index if not exists blog_agent_lessons_active_idx on public.blog_agent_lessons (agent, created_at desc) where active;
 
+-- Critic lessons wait for approval before any agent follows them.
+alter table public.blog_agent_lessons add column if not exists pending boolean not null default false;
+
 -- Roya's 👍/👎 on a run's article. Named apart from public.feedback, which is the chatbot's.
 create table if not exists public.blog_run_feedback (
   id         uuid primary key default gen_random_uuid(),

@@ -139,6 +139,8 @@ export interface AgentLesson {
   agent: LearningAgent;
   lesson: string;
   source: "critic" | "human";
+  /** Written by the critic and not yet approved: no agent follows it. */
+  pending: boolean;
   runId: string | null;
   createdAt: string;
 }

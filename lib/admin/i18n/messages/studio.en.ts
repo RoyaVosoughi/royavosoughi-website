@@ -44,8 +44,12 @@ const messages = {
     sending: "Sending…",
     feedbackSaved: "Thanks — saved.",
     lessonsLearned: "New lessons:",
+    waiting: "Waiting for approval",
+    approve: "Approve",
+    reject: "Reject",
+    confirmReject: "Reject this lesson? No agent will follow it.",
     lessonsIntro:
-      "What the agents have learned. Each active lesson is added to that agent's instructions on every run (max 8 per agent; older ones retire). Retire any lesson that's wrong.",
+      "What the agents have learned. Each active lesson is added to that agent's instructions on every run (max 8 per agent; older ones retire). Lessons written by the critic wait until you approve them. Retire any lesson that's wrong.",
     noLessons: "No lessons yet — they appear after the first run.",
     retire: "Retire",
     confirmRetire: "Retire this lesson? The agent stops following it from the next run.",

@@ -8,7 +8,7 @@ import { optimise } from "./agents/seo";
 import { writeBrief } from "./agents/strategist";
 import { translateToPersian } from "./agents/translator";
 import { reviseDraft, writeDraft } from "./agents/writer";
-import { addLessons, loadLessonsByAgent } from "./lessons";
+import { addLessons, listStudioLessons, loadLessonsByAgent } from "./lessons";
 import { AgentError } from "./llm";
 import { checkDraft, checkFormat, failed, wordCount } from "./seo-checks";
 import { createRun, failStaleRuns, freeSlug, getRun, hasRunningRun, insertDraftPost, listExistingTitles, releaseRun, updateRun } from "./store";
@@ -215,11 +215,11 @@ export async function continueRun(runId: string): Promise<ContinueResult> {
       await step(
         "critic",
         async () => {
-          const proposed = await critiqueRun({ report, existingLessons: [...lessons.entries()].flatMap(([agent, ls]) => ls.map((l) => `${agent}: ${l}`)) });
+          const proposed = await critiqueRun({ report, existingLessons: (await listStudioLessons()).map((l) => `${l.agent}: ${l.lesson}`) });
           await addLessons(proposed, "critic", runId);
           return proposed;
         },
-        (out) => ({ summary: out.length ? `${out.length} new lessons: ${out.map((l) => l.agent).join(", ")}` : "No new lessons — nothing to correct", output: out }),
+        (out) => ({ summary: out.length ? `${out.length} lessons waiting for your approval: ${out.map((l) => l.agent).join(", ")}` : "No new lessons — nothing to correct", output: out }),
       );
     } catch (err) {
       if (err instanceof PauseSignal) throw err;

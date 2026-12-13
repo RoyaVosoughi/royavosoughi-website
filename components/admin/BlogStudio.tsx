@@ -89,8 +89,15 @@ export function BlogStudio({ initialRuns, initialLessons, canEdit, webResearch, 
     setStarting(false);
   }
 
+  async function approve(id: string) {
+    const response = await fetch(`/api/admin/blog-studio/lessons/${id}`, { method: "POST" });
+    // Reload: approving can retire that agent's oldest lesson.
+    if (response.ok) await refreshLessons();
+  }
+
   async function retire(id: string) {
-    if (!window.confirm(t("confirmRetire"))) return;
+    const pending = lessons.find((l) => l.id === id)?.pending;
+    if (!window.confirm(t(pending ? "confirmReject" : "confirmRetire"))) return;
     const response = await fetch(`/api/admin/blog-studio/lessons/${id}`, { method: "DELETE" });
     if (response.ok) setLessons((prev) => prev.filter((l) => l.id !== id));
   }
@@ -161,7 +168,7 @@ export function BlogStudio({ initialRuns, initialLessons, canEdit, webResearch, 
           </div>
         )
       ) : (
-        <LessonsPanel lessons={lessons} canEdit={canEdit} onRetire={retire} />
+        <LessonsPanel lessons={lessons} canEdit={canEdit} onRetire={retire} onApprove={approve} />
       )}
     </div>
   );
@@ -347,7 +354,17 @@ function FeedbackBox({ runId, onLessons, errorText }: { runId: string; onLessons
   );
 }
 
-function LessonsPanel({ lessons, canEdit, onRetire }: { lessons: AgentLesson[]; canEdit: boolean; onRetire: (id: string) => void }) {
+function LessonsPanel({
+  lessons,
+  canEdit,
+  onRetire,
+  onApprove,
+}: {
+  lessons: AgentLesson[];
+  canEdit: boolean;
+  onRetire: (id: string) => void;
+  onApprove: (id: string) => void;
+}) {
   const t = useTranslations("blogStudio");
   return (
     <div className="flex flex-col gap-6">
@@ -365,9 +382,15 @@ function LessonsPanel({ lessons, canEdit, onRetire }: { lessons: AgentLesson[]; 
                   <p className="flex-1 text-sm text-ink/85" dir="auto">
                     {l.lesson}
                   </p>
+                  {l.pending ? <span className="text-xs font-semibold text-amber-deep">{t("waiting")}</span> : null}
+                  {canEdit && l.pending ? (
+                    <button type="button" onClick={() => onApprove(l.id)} className="text-xs font-semibold text-cobalt hover:underline">
+                      {t("approve")}
+                    </button>
+                  ) : null}
                   {canEdit ? (
                     <button type="button" onClick={() => onRetire(l.id)} className="text-xs font-semibold text-ink/50 hover:text-amber-deep">
-                      {t("retire")}
+                      {l.pending ? t("reject") : t("retire")}
                     </button>
                   ) : null}
                 </li>
